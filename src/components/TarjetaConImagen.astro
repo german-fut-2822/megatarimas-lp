@@ -35,11 +35,11 @@ const { titulo, imagen, alt } = Astro.props;
     display: flex;
     flex-direction: column;
     height: 100%;
-    background: var(--blanco);
-    border: 1px solid rgba(1, 58, 111, 0.28);
-    border-radius: var(--radio-sm);
+    background: var(--superficie-oscura);
+    border: 1px solid var(--borde-sobre-oscuro);
+    border-radius: var(--radio-md);
     overflow: hidden;
-    box-shadow: 0 18px 42px -34px rgba(32, 35, 38, 0.7);
+    box-shadow: 0 18px 42px -34px rgba(0, 0, 0, 0.8);
     transition:
       transform var(--dur-base) var(--ease-estandar),
       box-shadow var(--dur-base) var(--ease-estandar),
@@ -48,14 +48,13 @@ const { titulo, imagen, alt } = Astro.props;
 
   .tarjeta-img:hover {
     transform: translateY(-5px);
-    box-shadow: 0 28px 52px -32px rgba(32, 35, 38, 0.65);
-    border-color: var(--azul);
+    box-shadow: 0 28px 52px -32px rgba(0, 0, 0, 0.75);
+    border-color: var(--borde-sobre-oscuro-fuerte);
   }
 
   .tarjeta-img__media {
     position: relative;
     overflow: hidden;
-    border-top: 3px solid var(--azul);
   }
 
   .tarjeta-img__media::after {
@@ -87,13 +86,13 @@ const { titulo, imagen, alt } = Astro.props;
 
   .tarjeta-img__titulo {
     font-size: var(--tamano-titulo-tarjeta);
-    color: var(--texto);
+    color: var(--blanco);
   }
 
   .tarjeta-img__cuerpo {
     margin-top: var(--space-2);
     margin-bottom: var(--space-4);
-    color: var(--texto-suave);
+    color: rgba(255, 255, 255, 0.64);
     font-size: var(--tamano-pequeno);
     max-width: 36ch;
   }
@@ -106,20 +105,24 @@ const { titulo, imagen, alt } = Astro.props;
     min-height: 42px;
     margin-top: auto;
     padding: 0.7rem 1.1rem;
-    background: var(--amarillo);
-    color: var(--carbon);
+    background: transparent;
+    border: 1.5px solid var(--borde-sobre-oscuro-fuerte);
+    color: var(--blanco);
     border-radius: var(--radio-pill);
     font-size: var(--tamano-pequeno);
     font-weight: var(--peso-bold);
     text-decoration: none;
     transition:
       transform var(--dur-rapida) var(--ease-estandar),
-      box-shadow var(--dur-rapida) var(--ease-estandar);
+      box-shadow var(--dur-rapida) var(--ease-estandar),
+      border-color var(--dur-rapida) var(--ease-estandar),
+      color var(--dur-rapida) var(--ease-estandar);
   }
 
   .tarjeta-img__cta:hover {
     transform: translateY(-2px);
-    box-shadow: var(--sombra-boton);
+    border-color: var(--amarillo);
+    color: var(--amarillo);
   }
 
   @media (prefers-reduced-motion: reduce) {

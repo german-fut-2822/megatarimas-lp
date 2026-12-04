@@ -1,11 +1,11 @@
 ---
 import MapaCobertura from './MapaCobertura.astro';
 
-const estados = [
-  { nombre: 'Nuevo León', detalle: 'zona metropolitana de Monterrey' },
-  { nombre: 'Coahuila', detalle: 'Saltillo y Ramos Arizpe' },
-  { nombre: 'Tamaulipas', detalle: 'Nuevo Laredo y Matamoros' },
-  { nombre: 'San Luis Potosí y Guanajuato', detalle: '' },
+const regiones = [
+  { nombre: 'Norte', detalle: 'Monterrey, Saltillo, Chihuahua, Hermosillo y Tijuana' },
+  { nombre: 'Bajío y Centro', detalle: 'CDMX, Querétaro, León y San Luis Potosí' },
+  { nombre: 'Occidente', detalle: 'Guadalajara, Colima y Michoacán' },
+  { nombre: 'Sur y Sureste', detalle: 'Veracruz, Mérida y la península' },
 ];
 ---
 
@@ -15,18 +15,17 @@ const estados = [
       <div class="seccion-cabecera rv">
         <span class="etiqueta-marca">COBERTURA</span>
         <h2 class="titulo-seccion" style="margin-top:0.9rem; color:var(--blanco)">
-          Desde Monterrey a los corredores industriales del norte y centro
+          Desde Monterrey a todo México
         </h2>
       </div>
 
       <ul class="cobertura__ruta">
         {
-          estados.map((e, i) => (
+          regiones.map((r, i) => (
             <li class="rv" style={`transition-delay:${i * 70}ms`}>
               <span class="cobertura__punto" aria-hidden="true" />
               <span class="cobertura__texto-item">
-                <strong>{e.nombre}</strong>
-                {e.detalle && <> · {e.detalle}</>}
+                <strong>{r.nombre}:</strong> {r.detalle}
               </span>
             </li>
           ))
@@ -34,8 +33,7 @@ const estados = [
       </ul>
 
       <p class="cobertura__nota rv">
-        Además contamos con la certificación ISPM-15, para que tus envíos puedan llegar a
-        cualquier parte del mundo.
+        ¿Exportas? Con certificación ISPM-15 tu carga puede llegar a cualquier parte del mundo.
       </p>
     </div>
 

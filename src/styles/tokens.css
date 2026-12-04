@@ -11,21 +11,24 @@
 
   /* Derivados — nunca sustituyen la marca, solo construyen jerarquía */
   --amarillo-fuerte: #e59600;
+  --amarillo-suave: #f2bd6c;
   --azul-profundo: #012548;
   --tinta: #1c120d;
   --tinta-suave: #4a362e;
   --papel: #fdfaf6;
   --papel-calido: #f6ede3;
   --borde-calido: rgba(76, 38, 25, 0.14);
-  --borde-claro-sobre-oscuro: rgba(231, 213, 196, 0.22);
+  --borde-claro-sobre-oscuro: rgba(255, 255, 255, 0.14);
 
-  /* Sistema de interfaz: un azul, un amarillo y neutros funcionales */
-  --carbon: #202326;
+  /* Sistema de interfaz: fondo casi negro (ref. Propuesta D), un azul y un amarillo como acentos puntuales */
+  --carbon: #0a0a0a;
+  --superficie-oscura: #161616;
+  --borde-sobre-oscuro-fuerte: rgba(255, 255, 255, 0.16);
   --texto: #202326;
   --texto-suave: #555b61;
   --superficie: #f2f3f4;
   --borde: rgba(32, 35, 38, 0.14);
-  --borde-sobre-oscuro: rgba(255, 255, 255, 0.24);
+  --borde-sobre-oscuro: rgba(255, 255, 255, 0.09);
 
   /* Tipografía */
   --fuente: 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;

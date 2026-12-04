@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# staging area for raw media downloaded from Drive (originals, pre-optimization)
+.media-raw/

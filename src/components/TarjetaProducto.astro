@@ -23,8 +23,8 @@ const { titulo, compacta = false, icono } = Astro.props;
     min-height: 9.5rem;
     padding: var(--space-4);
     overflow: hidden;
-    background: var(--blanco);
-    border: 1px solid rgba(255, 255, 255, 0.54);
+    background: var(--superficie-oscura);
+    border: 1px solid var(--borde-sobre-oscuro);
     border-radius: var(--radio-md);
     box-shadow: 0 22px 46px -34px rgba(0, 0, 0, 0.9);
     transition:
@@ -35,7 +35,7 @@ const { titulo, compacta = false, icono } = Astro.props;
 
   .tarjeta-producto:hover {
     transform: translateY(-6px);
-    border-color: rgba(255, 171, 0, 0.72);
+    border-color: rgba(255, 171, 0, 0.5);
     box-shadow: 0 30px 58px -34px rgba(0, 0, 0, 0.92);
   }
 
@@ -43,7 +43,7 @@ const { titulo, compacta = false, icono } = Astro.props;
     position: relative;
     z-index: 1;
     font-size: var(--tamano-titulo-tarjeta);
-    color: var(--texto);
+    color: var(--blanco);
     max-width: 23ch;
   }
 
@@ -54,14 +54,15 @@ const { titulo, compacta = false, icono } = Astro.props;
     height: 2.7rem;
     margin-bottom: var(--space-3);
     border-radius: 50%;
-    background: var(--amarillo);
-    color: var(--azul);
+    background: transparent;
+    border: 1.5px solid rgba(255, 171, 0, 0.4);
+    color: var(--amarillo-suave);
     font-size: 1.4rem;
   }
 
   .tarjeta-producto__cuerpo {
     margin-top: 0.5rem;
-    color: var(--texto-suave);
+    color: rgba(255, 255, 255, 0.6);
     max-width: 34ch;
   }
 

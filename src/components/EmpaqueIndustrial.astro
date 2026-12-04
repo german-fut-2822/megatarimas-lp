@@ -1,7 +1,7 @@
 ---
-import imgHuacales from '../assets/images/huacales-madera-exterior.png';
-import imgCajas from '../assets/images/montacargas-tablones-nave.png';
-import imgEmbalajes from '../assets/images/nave-tarimas-luz.png';
+import imgHuacales from '../assets/images/real/empaque-huacales.jpg';
+import imgCajas from '../assets/images/real/empaque-cajas.jpg';
+import imgEmbalajes from '../assets/images/real/empaque-exportacion.jpg';
 import TarjetaConImagen from './TarjetaConImagen.astro';
 import WoodGrain from './WoodGrain.astro';
 
@@ -9,20 +9,20 @@ const productos = [
   {
     titulo: 'Huacales de madera para exportación',
     imagen: imgHuacales,
-    alt: 'Huacales de madera apilados a la intemperie listos para exportación',
+    alt: 'Paquete de madera para huacales, listo para armar sobre pedido',
     cuerpo:
       'Fabricación y venta de huacales y jaulas de madera para carga, resistentes para proteger piezas y maquinaria en el traslado.',
   },
   {
     titulo: 'Cajas de madera para embalaje',
     imagen: imgCajas,
-    alt: 'Montacargas trasladando un bloque de tablones de madera embalados en la nave',
+    alt: 'Tablero de madera industrial apilado, material base para cajas de embalaje',
     cuerpo: 'Cajas y crates de madera a la medida, con protección contra impactos para mercancía frágil o de alto valor.',
   },
   {
     titulo: 'Embalajes de madera para exportación',
     imagen: imgEmbalajes,
-    alt: 'Nave de producción con tarimas apiladas bajo haces de luz natural',
+    alt: 'Embalaje de madera envuelto y flejado, listo para transporte de exportación',
     cuerpo: 'Embalaje industrial con tratamiento térmico y sello NOM-144 e ISPM-15, aprobado para transporte seguro.',
   },
 ];
@@ -64,7 +64,9 @@ const productos = [
   .empaque {
     position: relative;
     isolation: isolate;
-    background: var(--azul);
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(1, 58, 111, 0.32) 0%, transparent 60%),
+      var(--carbon);
     overflow: hidden;
   }
 

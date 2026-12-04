@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import imagen from '../assets/images/nave-tarimas-luz.png';
+import imagen from '../assets/images/real/formulario-cotizacion.jpg';
 
 const opciones = [
   'Estándar 48 × 40 in',
-  'A la medida / sobre diseñoTarimas para exportación (tratamiento térmico)',
+  'A la medida / sobre diseño',
+  'Tarimas para exportación (tratamiento térmico)',
   'Cajas o huacales de madera',
   'Embalaje industrial o para exportación',
   'Madera industrial',
@@ -98,8 +99,12 @@ const opciones = [
   .cotizacion {
     position: relative;
     isolation: isolate;
-    background: var(--papel);
+    background: var(--carbon);
     overflow: hidden;
+  }
+
+  .cotizacion :global(.texto-guia) {
+    color: rgba(255, 255, 255, 0.8);
   }
 
   .cotizacion__layout {
@@ -115,7 +120,7 @@ const opciones = [
     display: flex;
     align-items: center;
     min-width: 0;
-    background: var(--papel);
+    background: var(--carbon);
   }
 
   .cotizacion__interior {
@@ -125,6 +130,7 @@ const opciones = [
 
   .cotizacion :global(.titulo-seccion) {
     margin-top: 0.9rem;
+    color: var(--blanco);
   }
 
   .cotizacion__panel-imagen {
@@ -148,8 +154,8 @@ const opciones = [
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(180deg, var(--papel) 0%, rgba(253, 250, 246, 0.28) 38%, rgba(32, 35, 38, 0.28) 100%),
-      linear-gradient(90deg, rgba(1, 58, 111, 0.16), rgba(32, 35, 38, 0.08));
+      linear-gradient(180deg, var(--carbon) 0%, rgba(32, 35, 38, 0.55) 38%, rgba(32, 35, 38, 0.22) 100%),
+      linear-gradient(90deg, rgba(1, 58, 111, 0.2), rgba(32, 35, 38, 0.08));
   }
 
   .formulario {
@@ -157,11 +163,10 @@ const opciones = [
     display: grid;
     gap: var(--space-3) var(--space-4);
     grid-template-columns: 1fr;
-    background: var(--blanco);
+    background: var(--superficie-oscura);
     padding: var(--space-5);
     border-radius: var(--radio-md);
-    border: 1px solid var(--borde);
-    box-shadow: var(--sombra-suave);
+    border: 1px solid var(--borde-sobre-oscuro);
     min-width: 0;
   }
 
@@ -179,7 +184,7 @@ const opciones = [
   label {
     font-weight: var(--peso-bold);
     font-size: var(--tamano-pequeno);
-    color: var(--texto);
+    color: var(--blanco);
   }
 
   input,
@@ -188,11 +193,21 @@ const opciones = [
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    border: 1.5px solid var(--borde);
+    border: 1.5px solid var(--borde-sobre-oscuro-fuerte);
     border-radius: var(--radio-sm);
     padding: 0.8rem 0.9rem;
-    background: var(--blanco);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--blanco);
     min-height: 44px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  select {
+    color-scheme: dark;
   }
 
   textarea {
@@ -203,9 +218,9 @@ const opciones = [
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 3px solid var(--azul);
+    outline: 3px solid var(--amarillo);
     outline-offset: 1px;
-    border-color: var(--azul);
+    border-color: var(--amarillo);
   }
 
   .formulario button[type='submit'] {
@@ -239,11 +254,11 @@ const opciones = [
       min-height: 100%;
       background: linear-gradient(
         90deg,
-        var(--papel) 0%,
-        var(--papel) 52%,
-        rgba(253, 250, 246, 0.94) 62%,
-        rgba(253, 250, 246, 0.52) 76%,
-        rgba(253, 250, 246, 0) 100%
+        var(--carbon) 0%,
+        var(--carbon) 52%,
+        rgba(32, 35, 38, 0.94) 62%,
+        rgba(32, 35, 38, 0.52) 76%,
+        rgba(32, 35, 38, 0) 100%
       );
     }
 
@@ -253,8 +268,8 @@ const opciones = [
 
     .cotizacion__degradado {
       background:
-        linear-gradient(90deg, var(--papel) 0%, rgba(253, 250, 246, 0.86) 18%, rgba(253, 250, 246, 0.18) 68%, rgba(32, 35, 38, 0.18) 100%),
-        linear-gradient(0deg, rgba(32, 35, 38, 0.28), rgba(1, 58, 111, 0.06) 54%, rgba(255, 255, 255, 0.08));
+        linear-gradient(90deg, var(--carbon) 0%, rgba(32, 35, 38, 0.86) 18%, rgba(32, 35, 38, 0.18) 68%, rgba(32, 35, 38, 0.18) 100%),
+        linear-gradient(0deg, rgba(32, 35, 38, 0.28), rgba(1, 58, 111, 0.1) 54%, rgba(255, 255, 255, 0.04));
     }
   }
 </style>
