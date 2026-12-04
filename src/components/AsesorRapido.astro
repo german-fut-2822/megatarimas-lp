@@ -5,6 +5,7 @@
 import { Image } from 'astro:assets';
 import imgFondo from '../assets/images/real/asesor-rapido.jpg';
 import Icono from './Icono.astro';
+import WoodGrain from './WoodGrain.astro';
 
 const telefono = '528183013487';
 
@@ -35,6 +36,9 @@ const pasoMedida = {
     class="asesor-rapido__fondo"
   />
   <div class="asesor-rapido__degradado" aria-hidden="true"></div>
+  <div class="asesor-rapido__veta" aria-hidden="true">
+    <WoodGrain corner="bottom-right" color="rgba(255,171,0,0.4)" />
+  </div>
   <div class="contenedor">
     <div class="seccion-cabecera rv">
       <span class="etiqueta-marca">ASESOR RÁPIDO</span>
@@ -116,6 +120,30 @@ const pasoMedida = {
       radial-gradient(80% 90% at 50% 100%, rgba(255, 171, 0, 0.1) 0%, transparent 55%),
       linear-gradient(0deg, rgba(32, 35, 38, 0.97) 0%, rgba(32, 35, 38, 0.86) 45%, rgba(32, 35, 38, 0.55) 100%),
       linear-gradient(100deg, rgba(32, 35, 38, 0.95) 0%, rgba(32, 35, 38, 0.8) 55%, rgba(32, 35, 38, 0.4) 100%);
+  }
+
+  .asesor-rapido__veta {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: min(32vw, 24rem);
+    aspect-ratio: 1;
+    z-index: -1;
+    pointer-events: none;
+    animation: asesor-veta 16s ease-in-out infinite alternate;
+  }
+
+  @keyframes asesor-veta {
+    to {
+      transform: translateY(-50%) translate3d(0.75rem, -0.5rem, 0) scale(1.04);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asesor-rapido__veta {
+      animation: none;
+    }
   }
 
   .asesor-rapido__panel {
