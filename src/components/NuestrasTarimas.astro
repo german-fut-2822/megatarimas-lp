@@ -75,19 +75,39 @@ const productos = [
   }
 
   .tarimas__grid {
-    display: grid;
+    display: flex;
     gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--space-2);
+    margin-bottom: calc(var(--space-2) * -1);
+    scrollbar-width: none;
+  }
+
+  .tarimas__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tarimas__grid > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
   }
 
   @media (min-width: 640px) {
-    .tarimas__grid {
-      grid-template-columns: repeat(2, 1fr);
+    .tarimas__grid > * {
+      flex: 0 0 46%;
     }
   }
 
   @media (min-width: 1120px) {
     .tarimas__grid {
+      display: grid;
       grid-template-columns: repeat(4, 1fr);
+      overflow-x: visible;
+    }
+
+    .tarimas__grid > * {
+      flex: none;
     }
   }
 

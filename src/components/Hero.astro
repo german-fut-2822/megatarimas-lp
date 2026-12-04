@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import heroImg from '../assets/images/real/hero.jpg';
 import nom from '../assets/certificaciones/nom.png';
 import ispm15 from '../assets/certificaciones/ispm-15.png';
+import iso9001 from '../assets/certificaciones/iso-9001.png';
 import Icono from './Icono.astro';
 import WoodGrain from './WoodGrain.astro';
 
@@ -10,11 +11,11 @@ const puntos = [
   'Venta de tarimas por mayoreo',
   'Diseño a la medida de tu carga',
   'Listas para exportación',
-  'Listos para Exportación Internacional',
   'Madera brasileña, chilena, americana y nacional',
 ];
 
 const certificaciones = [
+  { src: iso9001, alt: 'Logotipo ISO 9001:2015' },
   { src: nom, alt: 'Logotipo NOM-144' },
   { src: ispm15, alt: 'Sello IPPC ISPM 15 Certified' },
 ];
@@ -55,10 +56,9 @@ const certificaciones = [
     <div class="hero__texto">
       <h1 class="hero__titulo">Tarimas de madera a la medida de tu industria</h1>
       <p class="hero__parrafo">
-        Fabricantes de tarimas industriales de madera estándar, reforzadas y a la medida,
-        tratadas térmicamente y certificadas NOM-144 e ISPM-15 para exportación. Producimos
-        hasta 8,000 tarimas al día. También fabricamos cajas, huacales y embalaje de madera, y
-        vendemos madera industrial.
+        Fabricantes de tarimas industriales de madera reforzadas y a la medida, tratadas
+        térmicamente para exportación. También fabricamos cajas, huacales y embalaje de madera,
+        y vendemos madera industrial y para el sector de la construcción.
       </p>
 
       <div class="hero__certificaciones">

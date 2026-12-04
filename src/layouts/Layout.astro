@@ -41,6 +41,27 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <slot />
     <script>
       const reveals = document.querySelectorAll<HTMLElement>('.rv');
+      const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function animarConteo(el: HTMLElement) {
+        const texto = el.textContent?.trim() ?? '';
+        const coincidencia = texto.match(/^(\+)?([\d,]+)/);
+        if (!coincidencia) return;
+        const [completo, prefijo = '', numeros] = coincidencia;
+        const conComas = numeros.includes(',');
+        const objetivo = parseInt(numeros.replace(/,/g, ''), 10);
+        const sufijo = texto.slice(completo.length);
+        const inicio = performance.now();
+        const duracion = 1000;
+
+        function paso(ahora: number) {
+          const avance = Math.min((ahora - inicio) / duracion, 1);
+          const valor = Math.round(objetivo * (1 - Math.pow(1 - avance, 3)));
+          el.textContent = prefijo + (conComas ? valor.toLocaleString('es-MX') : String(valor)) + sufijo;
+          if (avance < 1) requestAnimationFrame(paso);
+        }
+        requestAnimationFrame(paso);
+      }
 
       if ('IntersectionObserver' in window && reveals.length) {
         const observer = new IntersectionObserver(
@@ -48,6 +69,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
             for (const entry of entries) {
               if (entry.isIntersecting) {
                 entry.target.classList.add('rv--visible');
+                if (!reducirMovimiento) {
+                  const contador = entry.target.querySelector<HTMLElement>('[data-contar]');
+                  if (contador) animarConteo(contador);
+                }
                 observer.unobserve(entry.target);
               }
             }
