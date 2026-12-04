@@ -2,6 +2,8 @@
 // Contenido exacto de la sección "Asesor rápido" del Sites. La nota de diseño
 // pedía mostrarla como línea de tiempo: reutiliza el patrón de insignia +
 // riel numerado que ya usa Proceso.astro.
+import { Image } from 'astro:assets';
+import imgFondo from '../assets/images/real/asesor-rapido.jpg';
 import Icono from './Icono.astro';
 
 const telefono = '528183013487';
@@ -24,71 +26,113 @@ const pasoMedida = {
 ---
 
 <section id="asesor" class="seccion asesor-rapido">
+  <Image
+    src={imgFondo}
+    alt="Torres de tarimas de madera apiladas en la nave de producción"
+    widths={[640, 960, 1400, 1920]}
+    sizes="100vw"
+    loading="lazy"
+    class="asesor-rapido__fondo"
+  />
+  <div class="asesor-rapido__degradado" aria-hidden="true"></div>
   <div class="contenedor">
     <div class="seccion-cabecera rv">
       <span class="etiqueta-marca">ASESOR RÁPIDO</span>
       <h2 class="titulo-seccion" style="color:var(--blanco)">¿No sabes qué tarima pedir? Te ayudamos a elegir.</h2>
     </div>
 
-    <ol class="asesor-rapido__linea rv">
-      <li class="asesor-rapido__paso" data-paso="destino">
-        <span class="asesor-rapido__badge" aria-hidden="true">1</span>
-        <h3>{pasoDestino.titulo}</h3>
-        <div class="asesor-rapido__opciones" role="radiogroup" aria-label={pasoDestino.titulo}>
-          {
-            pasoDestino.opciones.map((o) => (
-              <button type="button" class="asesor-rapido__opcion" data-grupo="destino" data-valor={o.valor} aria-pressed="false">
-                <strong>{o.titulo}</strong>
-                <span>{o.detalle}</span>
-              </button>
-            ))
-          }
-        </div>
-      </li>
+    <div class="asesor-rapido__panel rv">
+      <ol class="asesor-rapido__linea">
+        <li class="asesor-rapido__paso" data-paso="destino">
+          <span class="asesor-rapido__badge" aria-hidden="true">1</span>
+          <h3>{pasoDestino.titulo}</h3>
+          <div class="asesor-rapido__opciones" role="radiogroup" aria-label={pasoDestino.titulo}>
+            {
+              pasoDestino.opciones.map((o) => (
+                <button type="button" class="asesor-rapido__opcion" data-grupo="destino" data-valor={o.valor} aria-pressed="false">
+                  <strong>{o.titulo}</strong>
+                  <span>{o.detalle}</span>
+                </button>
+              ))
+            }
+          </div>
+        </li>
 
-      <li class="asesor-rapido__paso" data-paso="medida">
-        <span class="asesor-rapido__badge" aria-hidden="true">2</span>
-        <h3>{pasoMedida.titulo}</h3>
-        <div class="asesor-rapido__opciones" role="radiogroup" aria-label={pasoMedida.titulo}>
-          {
-            pasoMedida.opciones.map((o) => (
-              <button type="button" class="asesor-rapido__opcion" data-grupo="medida" data-valor={o.valor} aria-pressed="false">
-                <strong>{o.titulo}</strong>
-                <span>{o.detalle}</span>
-              </button>
-            ))
-          }
-        </div>
-      </li>
-    </ol>
+        <li class="asesor-rapido__paso" data-paso="medida">
+          <span class="asesor-rapido__badge" aria-hidden="true">2</span>
+          <h3>{pasoMedida.titulo}</h3>
+          <div class="asesor-rapido__opciones" role="radiogroup" aria-label={pasoMedida.titulo}>
+            {
+              pasoMedida.opciones.map((o) => (
+                <button type="button" class="asesor-rapido__opcion" data-grupo="medida" data-valor={o.valor} aria-pressed="false">
+                  <strong>{o.titulo}</strong>
+                  <span>{o.detalle}</span>
+                </button>
+              ))
+            }
+          </div>
+        </li>
+      </ol>
 
-    <div class="asesor-rapido__resultado">
-      <a
-        class="boton boton--amarillo"
-        data-resultado-link
-        href={`https://wa.me/${telefono}`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Icono nombre="whatsapp" />
-        <span data-resultado-texto>Cotizar por WhatsApp</span>
-      </a>
+      <div class="asesor-rapido__resultado">
+        <a
+          class="boton boton--amarillo"
+          data-resultado-link
+          href={`https://wa.me/${telefono}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icono nombre="whatsapp" />
+          <span data-resultado-texto>Cotizar por WhatsApp</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .asesor-rapido {
-    background:
-      radial-gradient(80% 90% at 50% 100%, rgba(255, 171, 0, 0.06) 0%, transparent 55%),
-      var(--carbon);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--carbon);
     color: var(--blanco);
+  }
+
+  .asesor-rapido :global(.asesor-rapido__fondo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+
+  .asesor-rapido__degradado {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(80% 90% at 50% 100%, rgba(255, 171, 0, 0.1) 0%, transparent 55%),
+      linear-gradient(0deg, rgba(32, 35, 38, 0.97) 0%, rgba(32, 35, 38, 0.86) 45%, rgba(32, 35, 38, 0.55) 100%),
+      linear-gradient(100deg, rgba(32, 35, 38, 0.95) 0%, rgba(32, 35, 38, 0.8) 55%, rgba(32, 35, 38, 0.4) 100%);
+  }
+
+  .asesor-rapido__panel {
+    position: relative;
+    margin-top: var(--space-7);
+    max-width: 40rem;
+    padding: var(--space-5) var(--space-5) var(--space-4);
+    background: linear-gradient(165deg, rgba(255, 171, 0, 0.09), rgba(255, 171, 0, 0.02) 60%), var(--superficie-oscura);
+    border: 1.5px solid rgba(255, 171, 0, 0.35);
+    border-radius: var(--radio-md);
+    box-shadow:
+      0 0 0 1px rgba(255, 171, 0, 0.06),
+      0 28px 60px -32px rgba(255, 171, 0, 0.3);
   }
 
   .asesor-rapido__linea {
     position: relative;
-    margin-top: var(--space-7);
-    max-width: 40rem;
     display: grid;
     gap: var(--space-6);
   }

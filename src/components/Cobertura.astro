@@ -45,7 +45,12 @@ const regiones = [
 
 <style>
   .cobertura {
-    background: var(--carbon);
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(90% 120% at 10% 0%, rgba(1, 58, 111, 0.38) 0%, transparent 60%),
+      radial-gradient(70% 90% at 100% 100%, rgba(255, 171, 0, 0.1) 0%, transparent 55%),
+      var(--carbon);
     color: var(--blanco);
   }
 
