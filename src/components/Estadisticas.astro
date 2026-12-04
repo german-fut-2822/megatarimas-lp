@@ -1,0 +1,136 @@
+---
+import Icono from './Icono.astro';
+
+const cifras = [
+  { icono: 'calendario' as const, etiqueta: 'Desde', numero: '2005', cuerpo: 'Más de 21 años haciendo tarimas.' },
+  { icono: 'produccion' as const, etiqueta: 'Capacidad', numero: '8,000', cuerpo: 'Tarimas estándar al día.' },
+  { icono: 'equipo' as const, etiqueta: 'Equipo', numero: '+70', cuerpo: 'Operadores especializados.' },
+];
+---
+
+<section class="estadisticas" aria-label="Mega Tarimas en cifras">
+  <div class="contenedor estadisticas__grid">
+    {
+      cifras.map((c, i) => (
+        <div class="estadisticas__item rv" style={`transition-delay:${i * 90}ms`}>
+          <div class="estadisticas__fila">
+            <span class="estadisticas__etiqueta">
+              <span class="estadisticas__punto" aria-hidden="true" />
+              {c.etiqueta}
+            </span>
+            <span class="estadisticas__icono" aria-hidden="true"><Icono nombre={c.icono} /></span>
+          </div>
+          <p class="estadisticas__numero" data-contar>{c.numero}</p>
+          <span class="estadisticas__linea" aria-hidden="true" />
+          <p class="estadisticas__cuerpo">{c.cuerpo}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .estadisticas {
+    background:
+      radial-gradient(90% 140% at 50% 100%, rgba(255, 171, 0, 0.07) 0%, transparent 60%),
+      var(--carbon);
+    color: var(--blanco);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .estadisticas__grid {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: 1fr;
+  }
+
+  .estadisticas__item {
+    padding: var(--space-4);
+    background: var(--superficie-oscura);
+    border: 1px solid var(--borde-sobre-oscuro);
+    border-radius: var(--radio-md);
+  }
+
+  .estadisticas__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .estadisticas__etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: var(--peso-bold);
+    font-size: var(--tamano-pequeno);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .estadisticas__punto {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--amarillo-suave);
+    flex-shrink: 0;
+  }
+
+  .estadisticas__icono {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: transparent;
+    border: 1.5px solid rgba(255, 171, 0, 0.4);
+    color: var(--amarillo-suave);
+    font-size: 1rem;
+  }
+
+  .estadisticas__numero {
+    margin-top: var(--space-3);
+    font-weight: var(--peso-extrabold);
+    font-size: clamp(2.5rem, 1.9rem + 2.2vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .estadisticas__linea {
+    display: block;
+    margin-top: var(--space-3);
+    height: 2px;
+    width: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--amarillo), rgba(255, 171, 0, 0.15));
+  }
+
+  :global(.js) .estadisticas__linea {
+    width: 0;
+    transition: width 1.1s var(--ease-estandar) 0.2s;
+  }
+
+  :global(.js) .estadisticas__item.rv--visible .estadisticas__linea {
+    width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .estadisticas__linea {
+      width: 100%;
+      transition: none;
+    }
+  }
+
+  .estadisticas__cuerpo {
+    margin-top: var(--space-3);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: var(--tamano-pequeno);
+  }
+
+  @media (min-width: 640px) {
+    .estadisticas__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

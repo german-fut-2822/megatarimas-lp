@@ -82,8 +82,8 @@ const enlacesMovil = [
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(255, 255, 255, 0.97);
-    border-bottom: 1px solid var(--borde);
+    background: rgba(10, 10, 10, 0.78);
+    border-bottom: 1px solid var(--borde-sobre-oscuro);
     backdrop-filter: blur(18px) saturate(150%);
     -webkit-backdrop-filter: blur(18px) saturate(150%);
   }
@@ -122,12 +122,12 @@ const enlacesMovil = [
     text-decoration: none;
     font-weight: var(--peso-bold);
     font-size: var(--tamano-pequeno);
-    color: var(--texto-suave);
+    color: rgba(255, 255, 255, 0.72);
     transition: color var(--dur-rapida) var(--ease-estandar);
   }
 
   .header__nav a:hover {
-    color: var(--azul);
+    color: var(--amarillo);
   }
 
   .header__acciones {
@@ -147,9 +147,9 @@ const enlacesMovil = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: var(--carbon);
+    background: rgba(255, 255, 255, 0.07);
     color: var(--blanco);
-    border: none;
+    border: 1px solid var(--borde-sobre-oscuro);
     border-radius: var(--radio-pill);
     flex-shrink: 0;
   }

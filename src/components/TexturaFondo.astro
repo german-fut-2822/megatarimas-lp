@@ -6,17 +6,19 @@ interface Props {
   intensidad?: number;
   posicion?: string;
   class?: string;
+  oscuro?: boolean;
 }
 
 const {
   intensidad = 0.14,
   posicion = 'center',
   class: className = '',
+  oscuro = false,
 } = Astro.props;
 ---
 
 <div
-  class:list={['textura-fondo', className]}
+  class:list={['textura-fondo', { 'textura-fondo--oscuro': oscuro }, className]}
   style={`--textura-opacidad:${intensidad}; --textura-posicion:${posicion};`}
   aria-hidden="true"
 >
@@ -56,6 +58,15 @@ const {
     position: absolute;
     inset: 0;
     background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.58));
+  }
+
+  .textura-fondo--oscuro :global(.textura-fondo__imagen) {
+    mix-blend-mode: screen;
+    opacity: calc(var(--textura-opacidad) * 0.6);
+  }
+
+  .textura-fondo--oscuro::after {
+    background: linear-gradient(90deg, rgba(32, 35, 38, 0.1), rgba(32, 35, 38, 0.72));
   }
 
   @media (max-width: 639px) {

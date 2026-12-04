@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import imgRequerimiento from '../assets/images/operario-corte-madera-medida.png';
-import imgDiseno from '../assets/images/planta-tarimas-apiladas.png';
-import imgEntrega from '../assets/images/montacargas-tablones-nave.png';
+import imgRequerimiento from '../assets/images/real/proceso-requerimiento.jpg';
+import imgDiseno from '../assets/images/real/proceso-diseno.jpg';
+import imgEntrega from '../assets/images/real/proceso-entrega.jpg';
 import Icono from './Icono.astro';
 
 const pasos = [
@@ -11,21 +11,21 @@ const pasos = [
     titulo: 'Envíanos tu requerimiento',
     cuerpo: 'Medidas, capacidad de carga, volumen mensual y destino.',
     imagen: imgRequerimiento,
-    alt: 'Operario midiendo con precisión un tablón de madera',
+    alt: 'Trabajador tomando las medidas de una tarima con una cinta métrica',
   },
   {
     numero: '2',
     titulo: 'Recibe diseño y precio',
     cuerpo: 'Un asesor te propone la tarima adecuada y su cotización.',
     imagen: imgDiseno,
-    alt: 'Tarimas de madera estándar apiladas en la nave de producción',
+    alt: 'Operarios trabajando en la sierra para definir el corte y diseño de la tarima',
   },
   {
     numero: '3',
     titulo: 'Producimos y entregamos',
     cuerpo: 'Fabricamos y llevamos tu pedido con flota propia.',
     imagen: imgEntrega,
-    alt: 'Montacargas trasladando tablones de madera para su entrega',
+    alt: 'Torres de tarimas terminadas y listas para entrega en la nave de producción',
   },
 ];
 ---
@@ -33,7 +33,7 @@ const pasos = [
 <section id="proceso" class="seccion proceso">
   <div class="contenedor">
     <div class="seccion-cabecera seccion-cabecera--ancha rv" style="margin-inline:auto; text-align:center;">
-      <h2 class="titulo-seccion" style="max-width:none">Cotiza tarimas o embalajes en 3 pasos</h2>
+      <h2 class="titulo-seccion" style="max-width:none; color:var(--blanco)">Cotiza tarimas o embalajes en 3 pasos</h2>
     </div>
 
     <ol class="proceso__linea">
@@ -76,7 +76,9 @@ const pasos = [
 
 <style>
   .proceso {
-    background: var(--blanco);
+    background:
+      radial-gradient(80% 90% at 50% 0%, rgba(255, 171, 0, 0.06) 0%, transparent 55%),
+      var(--carbon);
   }
 
   .proceso__linea {
@@ -111,7 +113,7 @@ const pasos = [
     color: var(--amarillo);
     font-weight: var(--peso-extrabold);
     font-size: 1.1rem;
-    border: 3px solid var(--blanco);
+    border: 3px solid var(--carbon);
     box-shadow: 0 0 0 3px rgba(255, 171, 0, 0.3);
   }
 
@@ -145,12 +147,13 @@ const pasos = [
 
   .proceso__paso h3 {
     margin-top: var(--space-4);
+    color: var(--blanco);
     font-size: var(--tamano-titulo-tarjeta);
   }
 
   .proceso__paso p {
     margin-top: 0.5rem;
-    color: var(--texto-suave);
+    color: rgba(255, 255, 255, 0.7);
     max-width: 32ch;
   }
 

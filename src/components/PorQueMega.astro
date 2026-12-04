@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import imagen from '../assets/images/montacargas-tablones-nave.png';
+import imagen from '../assets/images/real/porque-mega-banner.jpg';
 import Icono from './Icono.astro';
 
 const razones = [
@@ -43,7 +43,7 @@ const razones = [
       <div class="porque__banner">
         <Image
           src={imagen}
-          alt="Montacargas trasladando un bloque de tablones de madera recién cortados dentro de la nave de producción"
+          alt="Operario en la sierra seccionadora de panel dentro de la planta de producción"
           widths={[640, 960, 1280]}
           sizes="(min-width: 960px) 55vw, 100vw"
           loading="lazy"
@@ -74,15 +74,18 @@ const razones = [
 
 <style>
   .porque {
-    background: var(--blanco);
+    background: var(--carbon);
   }
 
   .porque__principal {
     display: grid;
     overflow: hidden;
-    background: var(--azul);
+    background:
+      radial-gradient(120% 140% at 0% 0%, rgba(1, 58, 111, 0.4) 0%, transparent 60%),
+      var(--superficie-oscura);
+    border: 1px solid var(--borde-sobre-oscuro);
     border-radius: var(--radio-md);
-    box-shadow: 0 34px 70px -42px rgba(1, 37, 72, 0.85);
+    box-shadow: 0 34px 70px -42px rgba(0, 0, 0, 0.85);
   }
 
   .porque__copy {
@@ -115,7 +118,7 @@ const razones = [
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, var(--azul) 0%, rgba(1, 58, 111, 0.3) 30%, rgba(1, 58, 111, 0) 64%);
+    background: linear-gradient(180deg, var(--superficie-oscura) 0%, rgba(1, 58, 111, 0.26) 30%, rgba(1, 58, 111, 0) 64%);
     pointer-events: none;
   }
 
@@ -139,27 +142,27 @@ const razones = [
 
   .porque__tarjeta {
     height: 100%;
-    background: var(--blanco);
+    background: var(--superficie-oscura);
     border-radius: var(--radio-md);
     padding: var(--space-4);
-    border: 1px solid var(--borde);
-    box-shadow: var(--sombra-suave);
+    border: 1px solid var(--borde-sobre-oscuro);
     transition:
       transform var(--dur-base) var(--ease-estandar),
-      box-shadow var(--dur-base) var(--ease-estandar);
+      border-color var(--dur-base) var(--ease-estandar);
   }
 
   .porque__tarjeta:hover {
     transform: translateY(-5px);
-    box-shadow: 0 30px 56px -30px rgba(1, 37, 72, 0.46);
+    border-color: var(--borde-sobre-oscuro-fuerte);
   }
 
   :global(.porque__icono) {
     width: 2.4rem;
     height: 2.4rem;
     padding: 0.55rem;
-    color: var(--azul);
-    background: rgba(255, 171, 0, 0.16);
+    color: var(--amarillo-suave);
+    background: transparent;
+    border: 1.5px solid rgba(255, 171, 0, 0.4);
     border-radius: var(--radio-sm);
   }
 
@@ -167,7 +170,7 @@ const razones = [
     margin-top: var(--space-2);
     font-weight: var(--peso-extrabold);
     font-size: clamp(1.9rem, 1.3vw + 1.6rem, 2.4rem);
-    color: var(--azul);
+    color: var(--blanco);
     line-height: 1;
     display: flex;
     flex-direction: column;
@@ -177,17 +180,18 @@ const razones = [
   .porque__numero span {
     font-weight: var(--peso-bold);
     font-size: var(--tamano-pequeno);
-    color: var(--texto-suave);
+    color: rgba(255, 255, 255, 0.56);
   }
 
   .porque__tarjeta h3 {
     margin-top: var(--space-2);
+    color: var(--blanco);
     font-size: var(--tamano-titulo-tarjeta);
   }
 
   .porque__tarjeta p:last-child {
     margin-top: 0.5rem;
-    color: var(--texto-suave);
+    color: rgba(255, 255, 255, 0.6);
     font-size: var(--tamano-pequeno);
   }
 

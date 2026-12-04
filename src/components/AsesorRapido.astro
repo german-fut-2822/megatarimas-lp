@@ -1,0 +1,299 @@
+---
+// Contenido exacto de la sección "Asesor rápido" del Sites. La nota de diseño
+// pedía mostrarla como línea de tiempo: reutiliza el patrón de insignia +
+// riel numerado que ya usa Proceso.astro.
+import { Image } from 'astro:assets';
+import imgFondo from '../assets/images/real/asesor-rapido.jpg';
+import Icono from './Icono.astro';
+
+const telefono = '528183013487';
+
+const pasoDestino = {
+  titulo: '¿Tu carga sale de México?',
+  opciones: [
+    { valor: 'exporta', titulo: 'Sí, exporto', detalle: 'EE. UU., Canadá u otro país' },
+    { valor: 'nacional', titulo: 'No, uso nacional', detalle: 'Se queda en México' },
+  ],
+};
+
+const pasoMedida = {
+  titulo: '¿Qué medida necesitas?',
+  opciones: [
+    { valor: 'estandar', titulo: 'Estándar 48 × 40 in', detalle: 'Entrega inmediata' },
+    { valor: 'especial', titulo: 'Especial / tengo plano', detalle: 'Fabricada a tu medida' },
+  ],
+};
+---
+
+<section id="asesor" class="seccion asesor-rapido">
+  <Image
+    src={imgFondo}
+    alt="Torres de tarimas de madera apiladas en la nave de producción"
+    widths={[640, 960, 1400, 1920]}
+    sizes="100vw"
+    loading="lazy"
+    class="asesor-rapido__fondo"
+  />
+  <div class="asesor-rapido__degradado" aria-hidden="true"></div>
+  <div class="contenedor">
+    <div class="seccion-cabecera rv">
+      <span class="etiqueta-marca">ASESOR RÁPIDO</span>
+      <h2 class="titulo-seccion" style="color:var(--blanco)">¿No sabes qué tarima pedir? Te ayudamos a elegir.</h2>
+    </div>
+
+    <div class="asesor-rapido__panel rv">
+      <ol class="asesor-rapido__linea">
+        <li class="asesor-rapido__paso" data-paso="destino">
+          <span class="asesor-rapido__badge" aria-hidden="true">1</span>
+          <h3>{pasoDestino.titulo}</h3>
+          <div class="asesor-rapido__opciones" role="radiogroup" aria-label={pasoDestino.titulo}>
+            {
+              pasoDestino.opciones.map((o) => (
+                <button type="button" class="asesor-rapido__opcion" data-grupo="destino" data-valor={o.valor} aria-pressed="false">
+                  <strong>{o.titulo}</strong>
+                  <span>{o.detalle}</span>
+                </button>
+              ))
+            }
+          </div>
+        </li>
+
+        <li class="asesor-rapido__paso" data-paso="medida">
+          <span class="asesor-rapido__badge" aria-hidden="true">2</span>
+          <h3>{pasoMedida.titulo}</h3>
+          <div class="asesor-rapido__opciones" role="radiogroup" aria-label={pasoMedida.titulo}>
+            {
+              pasoMedida.opciones.map((o) => (
+                <button type="button" class="asesor-rapido__opcion" data-grupo="medida" data-valor={o.valor} aria-pressed="false">
+                  <strong>{o.titulo}</strong>
+                  <span>{o.detalle}</span>
+                </button>
+              ))
+            }
+          </div>
+        </li>
+      </ol>
+
+      <div class="asesor-rapido__resultado">
+        <a
+          class="boton boton--amarillo"
+          data-resultado-link
+          href={`https://wa.me/${telefono}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icono nombre="whatsapp" />
+          <span data-resultado-texto>Cotizar por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .asesor-rapido {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--carbon);
+    color: var(--blanco);
+  }
+
+  .asesor-rapido :global(.asesor-rapido__fondo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+
+  .asesor-rapido__degradado {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(80% 90% at 50% 100%, rgba(255, 171, 0, 0.1) 0%, transparent 55%),
+      linear-gradient(0deg, rgba(32, 35, 38, 0.97) 0%, rgba(32, 35, 38, 0.86) 45%, rgba(32, 35, 38, 0.55) 100%),
+      linear-gradient(100deg, rgba(32, 35, 38, 0.95) 0%, rgba(32, 35, 38, 0.8) 55%, rgba(32, 35, 38, 0.4) 100%);
+  }
+
+  .asesor-rapido__panel {
+    position: relative;
+    margin-top: var(--space-7);
+    max-width: 40rem;
+    padding: var(--space-5) var(--space-5) var(--space-4);
+    background: linear-gradient(165deg, rgba(255, 171, 0, 0.09), rgba(255, 171, 0, 0.02) 60%), var(--superficie-oscura);
+    border: 1.5px solid rgba(255, 171, 0, 0.35);
+    border-radius: var(--radio-md);
+    box-shadow:
+      0 0 0 1px rgba(255, 171, 0, 0.06),
+      0 28px 60px -32px rgba(255, 171, 0, 0.3);
+  }
+
+  .asesor-rapido__linea {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .asesor-rapido__paso {
+    position: relative;
+    padding-left: 4rem;
+  }
+
+  .asesor-rapido__badge {
+    position: absolute;
+    top: 0;
+    left: 1.3rem;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--azul);
+    color: var(--amarillo);
+    font-weight: var(--peso-extrabold);
+    font-size: 1.1rem;
+    border: 3px solid var(--carbon);
+    box-shadow: 0 0 0 3px rgba(255, 171, 0, 0.3);
+  }
+
+  .asesor-rapido__paso:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 1.3rem;
+    left: 1.3rem;
+    width: 2px;
+    height: calc(100% + var(--space-6) - 1.3rem);
+    transform: translateX(-50%);
+    background: var(--amarillo);
+    z-index: 1;
+  }
+
+  .asesor-rapido__paso h3 {
+    color: var(--blanco);
+    font-size: var(--tamano-titulo-tarjeta);
+  }
+
+  .asesor-rapido__opciones {
+    margin-top: var(--space-3);
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .asesor-rapido__opcion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    text-align: left;
+    padding: var(--space-3) var(--space-4);
+    background: var(--superficie-oscura);
+    border: 1.5px solid var(--borde-sobre-oscuro-fuerte);
+    border-radius: var(--radio-md);
+    color: var(--blanco);
+    cursor: pointer;
+    transition: border-color 200ms var(--ease-estandar), background 200ms var(--ease-estandar);
+  }
+
+  .asesor-rapido__opcion:hover {
+    border-color: rgba(255, 171, 0, 0.5);
+  }
+
+  .asesor-rapido__opcion strong {
+    font-weight: var(--peso-bold);
+  }
+
+  .asesor-rapido__opcion span {
+    font-size: var(--tamano-pequeno);
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .asesor-rapido__opcion[aria-pressed='true'] {
+    border-color: var(--amarillo);
+    background: rgba(255, 171, 0, 0.12);
+  }
+
+  .asesor-rapido__resultado {
+    margin-top: var(--space-6);
+  }
+
+  @media (min-width: 540px) {
+    .asesor-rapido__opciones {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Sin JS no hay manera de "completar" el flujo: se deja todo visible y el
+     CTA cae a su destino genérico (ver no-js en Layout.astro). */
+  :global(.js) .asesor-rapido__paso[data-paso='medida'],
+  :global(.js) .asesor-rapido__resultado {
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 450ms var(--ease-estandar), transform 450ms var(--ease-estandar);
+  }
+
+  :global(.js) .asesor-rapido__paso[data-paso='medida'].asesor-rapido__paso--visible,
+  :global(.js) .asesor-rapido__resultado.asesor-rapido__resultado--visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .asesor-rapido__paso[data-paso='medida'],
+    :global(.js) .asesor-rapido__resultado {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const telefono = '528183013487';
+  const seccion = document.getElementById('asesor');
+
+  if (seccion) {
+    const estado: { destino: string | null; medida: string | null } = { destino: null, medida: null };
+    const pasoMedida = seccion.querySelector<HTMLElement>('[data-paso="medida"]');
+    const resultado = seccion.querySelector<HTMLElement>('.asesor-rapido__resultado');
+    const resultadoLink = seccion.querySelector<HTMLAnchorElement>('[data-resultado-link]');
+    const resultadoTexto = seccion.querySelector<HTMLElement>('[data-resultado-texto]');
+
+    function actualizarResultado() {
+      if (!estado.destino || !estado.medida || !resultado || !resultadoLink || !resultadoTexto) return;
+      const contexto =
+        estado.destino === 'exporta' ? 'Exporto a EE. UU., Canadá u otro país.' : 'Es para uso nacional, se queda en México.';
+      const texto = estado.medida === 'especial' ? 'Subir mi plano' : 'Hablar con un asesor';
+      const mensaje =
+        estado.medida === 'especial'
+          ? `Hola, necesito una tarima especial / a la medida. ${contexto} Les comparto mi plano por aquí.`
+          : `Hola, necesito una tarima estándar 48 × 40 in. ${contexto}`;
+
+      resultadoTexto.textContent = texto;
+      resultadoLink.href = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+      resultado.classList.add('asesor-rapido__resultado--visible');
+    }
+
+    seccion.querySelectorAll<HTMLButtonElement>('.asesor-rapido__opcion').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        const grupo = boton.dataset.grupo as 'destino' | 'medida';
+        const valor = boton.dataset.valor ?? null;
+        estado[grupo] = valor;
+
+        seccion.querySelectorAll<HTMLButtonElement>(`[data-grupo="${grupo}"]`).forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === boton));
+        });
+
+        if (grupo === 'destino') {
+          pasoMedida?.classList.add('asesor-rapido__paso--visible');
+        }
+
+        actualizarResultado();
+      });
+    });
+  }
+</script>
