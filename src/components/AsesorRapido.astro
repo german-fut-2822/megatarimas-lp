@@ -124,11 +124,9 @@ const pasoMedida = {
 
   .asesor-rapido__veta {
     position: absolute;
-    top: 50%;
-    right: 0;
-    transform: translateY(-50%);
-    width: min(32vw, 24rem);
-    aspect-ratio: 1;
+    inset: 0;
+    left: auto;
+    width: min(60vw, 46rem);
     z-index: -1;
     pointer-events: none;
     animation: asesor-veta 16s ease-in-out infinite alternate;
@@ -136,7 +134,7 @@ const pasoMedida = {
 
   @keyframes asesor-veta {
     to {
-      transform: translateY(-50%) translate3d(0.75rem, -0.5rem, 0) scale(1.04);
+      transform: translate3d(0.75rem, -0.5rem, 0) scale(1.04);
     }
   }
 
