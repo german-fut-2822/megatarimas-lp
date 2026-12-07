@@ -183,6 +183,21 @@ const preguntas = [
     text-decoration: underline;
   }
 
+  @media (max-width: 639px) {
+    .faq__grid {
+      gap: var(--space-4);
+    }
+
+    .faq__item {
+      padding-inline: var(--space-2);
+    }
+
+    .faq__item summary {
+      gap: var(--space-2);
+      line-height: 1.4;
+    }
+  }
+
   @media (min-width: 900px) {
     .faq__grid {
       grid-template-columns: minmax(15rem, 0.62fr) minmax(0, 1.38fr);

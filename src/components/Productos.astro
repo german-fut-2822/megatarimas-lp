@@ -192,6 +192,16 @@ const productos = [
     flex: 0 0 86%;
   }
 
+  @media (max-width: 639px) {
+    .productos__grid {
+      gap: var(--space-3);
+    }
+
+    .productos__item {
+      flex-basis: 100%;
+    }
+  }
+
   @media (min-width: 640px) {
     .productos__item {
       flex: 0 0 calc((100% - var(--space-4)) / 2);

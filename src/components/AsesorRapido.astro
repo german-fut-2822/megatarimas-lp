@@ -421,6 +421,38 @@ const recomendaciones = {
     display: flex;
   }
 
+  @media (max-width: 639px) {
+    .asesor-rapido__wizard {
+      margin-top: 0;
+    }
+
+    .asesor-rapido__preguntas {
+      padding: var(--space-4) var(--space-3);
+    }
+
+    .asesor-rapido__paso {
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+
+    .asesor-rapido__paso > div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .asesor-rapido__opciones {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    .asesor-rapido__opcion {
+      min-width: 0;
+      flex-direction: row;
+      align-items: center;
+      padding: var(--space-3) 3rem var(--space-3) var(--space-3);
+    }
+  }
+
   .asesor-rapido__resultado {
     background: #000000;
     border-top: 1px solid var(--borde-sobre-oscuro);
