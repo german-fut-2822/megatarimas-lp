@@ -171,12 +171,6 @@ const productos = [
   .productos__pista {
     min-width: 0;
     overflow: hidden;
-    /* Mientras desliza (autoplay o flecha), por diseño se asoma un borde de la
-       tarjeta vecina durante la transición: es lo esperado en un carrusel que
-       se mueve de forma continua. Este desvanecido funde ese asomo con el
-       fondo en vez de mostrarlo como un corte duro. */
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--space-3), #000 calc(100% - var(--space-3)), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 var(--space-3), #000 calc(100% - var(--space-3)), transparent);
   }
 
   .productos__grid {
@@ -228,22 +222,22 @@ const productos = [
     // otro avance encima.
     let animando = false;
 
-    // El track tiene el set real + una copia idéntica. Al asentar, si ya
-    // cruzamos el ancho de un set lo restamos de golpe sin animar: como el
-    // contenido se repite, el ajuste es invisible y el carrusel nunca
-    // "regresa" al inicio.
-    function normalizar() {
-      animando = false;
-
+    // El track tiene el set real + una copia idéntica: si ya cruzamos el
+    // ancho de un set lo restamos de golpe sin animar, y como el contenido se
+    // repite, el ajuste es invisible y el carrusel nunca "regresa" al inicio.
+    function normalizarBucle() {
       const ancho = carrusel.scrollWidth / 2;
-      if (ancho > 0) {
-        if (carrusel.scrollLeft >= ancho) carrusel.scrollLeft -= ancho;
-        else if (carrusel.scrollLeft < 0) carrusel.scrollLeft += ancho;
-      }
+      if (ancho <= 0) return;
+      if (carrusel.scrollLeft >= ancho) carrusel.scrollLeft -= ancho;
+      else if (carrusel.scrollLeft < 0) carrusel.scrollLeft += ancho;
+    }
 
-      // carrusel.clientWidth está truncado a entero, así que un avance se
-      // desalinea por una fracción de px en cada vuelta. Al asentar, se ajusta
-      // al borde de tarjeta más cercano para que nunca quede una rebanada.
+    // Tras un salto manual (flecha) o un arrastre, asienta al borde de
+    // tarjeta más cercano: carrusel.clientWidth está truncado a entero, así
+    // que sin esto cada salto se desalinea por una fracción de px.
+    function alinearATarjeta() {
+      animando = false;
+      normalizarBucle();
       const tarjeta = carrusel.querySelector<HTMLElement>(':scope > *');
       if (!tarjeta) return;
       const paso = tarjeta.getBoundingClientRect().width + parseFloat(getComputedStyle(carrusel).gap || '0');
@@ -251,9 +245,9 @@ const productos = [
     }
 
     // Ajuste tras un arrastre manual (el avance programático ya llama a
-    // normalizar() directamente al terminar su propia animación).
+    // alinearATarjeta() directamente al terminar su propia animación).
     carrusel.addEventListener('scrollend', () => {
-      if (!animando) normalizar();
+      if (!animando) alinearATarjeta();
     });
 
     const DURACION = 380; // ms: fija y rápida, sin depender del smooth-scroll nativo (su duración varía por navegador/distancia)
@@ -270,7 +264,7 @@ const productos = [
         const p = Math.min((ahora - t0) / DURACION, 1);
         carrusel.scrollLeft = inicio + distancia * easeOutCubic(p);
         if (p < 1) requestAnimationFrame(cuadro);
-        else normalizar();
+        else alinearATarjeta();
       }
       requestAnimationFrame(cuadro);
     }
