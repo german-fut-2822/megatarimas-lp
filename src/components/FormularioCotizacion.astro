@@ -124,7 +124,7 @@ const opciones = [
   }
 
   .cotizacion__interior {
-    padding-block: clamp(2rem, 4.5vw, 3rem);
+    padding-block: clamp(1.5rem, 4vw, 2.5rem);
     min-width: 0;
   }
 
@@ -159,12 +159,12 @@ const opciones = [
   }
 
   .formulario {
-    margin-top: 1.25rem;
+    margin-top: 1rem;
     display: grid;
-    gap: 0.6rem 1.5rem;
-    grid-template-columns: 1fr;
+    gap: 0.5rem 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     background: var(--superficie-oscura);
-    padding: 1.25rem;
+    padding: 1rem;
     border-radius: var(--radio-md);
     border: 1px solid var(--borde-sobre-oscuro);
     min-width: 0;
@@ -173,7 +173,7 @@ const opciones = [
   .formulario__campo {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.25rem;
     min-width: 0;
   }
 
@@ -196,10 +196,10 @@ const opciones = [
     min-width: 0;
     border: 1.5px solid var(--borde-sobre-oscuro-fuerte);
     border-radius: var(--radio-sm);
-    padding: 0.6rem 0.85rem;
+    padding: 0.5rem 0.7rem;
     background: rgba(255, 255, 255, 0.04);
     color: var(--blanco);
-    min-height: 40px;
+    min-height: 38px;
   }
 
   input::placeholder,
@@ -213,7 +213,7 @@ const opciones = [
 
   textarea {
     resize: vertical;
-    min-height: 3.75rem;
+    min-height: 3rem;
   }
 
   input:focus-visible,
@@ -229,10 +229,6 @@ const opciones = [
   }
 
   @media (min-width: 720px) {
-    .formulario {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
     .formulario button[type='submit'] {
       width: auto;
       justify-self: start;
