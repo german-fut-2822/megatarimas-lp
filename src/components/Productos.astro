@@ -81,18 +81,20 @@ const productos = [
         <div class="productos__grid" data-carrusel>
           {
             productos.map((p, i) => (
-              <div class="rv rv--scale" style={`transition-delay:${i * 70}ms`}>
+              <div class="productos__item rv rv--scale" style={`transition-delay:${i * 70}ms`}>
                 <TarjetaConImagen titulo={p.titulo} categoria={p.categoria} bullets={p.bullets} modelo3d={p.modelo3d}>
                   {p.cuerpo}
                 </TarjetaConImagen>
               </div>
             ))
           }
-          {/* Copia idéntica para que el loop del carrusel no tenga que "saltar" al inicio: oculta de lectores de pantalla y del tabulado. */}
+          {/* Copia idéntica para que el loop del carrusel no tenga que "saltar" al inicio: oculta de lectores de pantalla y del tabulado.
+              El wrapper display:contents saca este <div> del árbol de cajas, así que .productos__item debe ser una clase (no un
+              selector "> *") para que el ancho de las tarjetas duplicadas quede igual al de las reales. */}
           <div style="display:contents" aria-hidden="true" inert>
             {
               productos.map((p) => (
-                <div>
+                <div class="productos__item">
                   <TarjetaConImagen titulo={p.titulo} categoria={p.categoria} bullets={p.bullets} modelo3d={p.modelo3d}>
                     {p.cuerpo}
                   </TarjetaConImagen>
@@ -186,12 +188,12 @@ const productos = [
     display: none;
   }
 
-  .productos__grid > * {
+  .productos__item {
     flex: 0 0 86%;
   }
 
   @media (min-width: 640px) {
-    .productos__grid > * {
+    .productos__item {
       flex: 0 0 calc((100% - var(--space-4)) / 2);
     }
   }
@@ -204,10 +206,6 @@ const productos = [
     .productos__flecha {
       display: flex;
     }
-
-    .productos__grid > * {
-      flex: 0 0 calc((100% - var(--space-4) * 2) / 3);
-    }
   }
 </style>
 
@@ -218,7 +216,7 @@ const productos = [
     const seccion = carrusel.closest('.productos');
     const flechas = seccion?.querySelectorAll<HTMLButtonElement>('.productos__flecha') ?? [];
 
-    // Mientras una página se está animando, un segundo clic no debe lanzar
+    // Mientras una tarjeta se está animando, un segundo clic no debe lanzar
     // otro avance encima.
     let animando = false;
 
@@ -232,20 +230,26 @@ const productos = [
       else if (carrusel.scrollLeft < 0) carrusel.scrollLeft += ancho;
     }
 
-    // Tras un salto manual (flecha) o un arrastre, asienta al borde de
-    // tarjeta más cercano: carrusel.clientWidth está truncado a entero, así
-    // que sin esto cada salto se desalinea por una fracción de px.
-    function alinearATarjeta() {
-      animando = false;
-      normalizarBucle();
+    // El ancho real de una tarjeta es fraccionario (ej. 389.28px): usar
+    // carrusel.clientWidth (truncado a entero) como distancia de avance
+    // acumula un desfase que, a medio tween, asoma un borde de la tarjeta
+    // vecina. Medir siempre desde el DOM evita eso.
+    function paso() {
       const tarjeta = carrusel.querySelector<HTMLElement>(':scope > *');
-      if (!tarjeta) return;
-      const paso = tarjeta.getBoundingClientRect().width + parseFloat(getComputedStyle(carrusel).gap || '0');
-      if (paso > 0) carrusel.scrollLeft = Math.round(carrusel.scrollLeft / paso) * paso;
+      if (!tarjeta) return 0;
+      return tarjeta.getBoundingClientRect().width + parseFloat(getComputedStyle(carrusel).gap || '0');
     }
 
-    // Ajuste tras un arrastre manual (el avance programático ya llama a
-    // alinearATarjeta() directamente al terminar su propia animación).
+    // Tras un salto manual (flecha) o un arrastre, asienta al borde de
+    // tarjeta más cercano.
+    function alinearATarjeta() {
+      normalizarBucle();
+      const p = paso();
+      if (p > 0) carrusel.scrollLeft = Math.round(carrusel.scrollLeft / p) * p;
+    }
+
+    // Ajuste tras un arrastre manual (el avance programático ya asienta al
+    // terminar su propio tween).
     carrusel.addEventListener('scrollend', () => {
       if (!animando) alinearATarjeta();
     });
@@ -253,18 +257,25 @@ const productos = [
     const DURACION = 380; // ms: fija y rápida, sin depender del smooth-scroll nativo (su duración varía por navegador/distancia)
     const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
+    // Avanza una tarjeta a la vez (no una "página" de 2): así el giro
+    // siempre entra y sale completo dentro de la pista, sin dejar nunca una
+    // tarjeta a medias.
     function avanzar(dir: number) {
       if (animando) return;
+      const distancia = paso() * dir;
+      if (!distancia) return;
       animando = true;
       const inicio = carrusel.scrollLeft;
-      const distancia = carrusel.clientWidth * dir;
       const t0 = performance.now();
 
       function cuadro(ahora: number) {
         const p = Math.min((ahora - t0) / DURACION, 1);
         carrusel.scrollLeft = inicio + distancia * easeOutCubic(p);
         if (p < 1) requestAnimationFrame(cuadro);
-        else alinearATarjeta();
+        else {
+          alinearATarjeta();
+          animando = false;
+        }
       }
       requestAnimationFrame(cuadro);
     }

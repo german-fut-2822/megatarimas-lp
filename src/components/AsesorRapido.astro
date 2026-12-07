@@ -24,18 +24,41 @@ const escalas = Object.fromEntries(
 const pasoDestino = {
   titulo: '¿Tu carga sale de México?',
   opciones: [
-    { valor: 'exporta', titulo: 'Sí, exporto', detalle: 'EE. UU., Canadá u otro país' },
-    { valor: 'nacional', titulo: 'No, uso nacional', detalle: 'Se queda en México' },
+    { valor: 'exporta', titulo: 'Sí, exporto', detalle: 'EE. UU., Canadá u otro país', icono: 'mundo' as const },
+    { valor: 'nacional', titulo: 'No, uso nacional', detalle: 'Se queda en México', icono: 'flota' as const },
   ],
 };
 
 const pasoMedida = {
   titulo: '¿Qué medida necesitas?',
   opciones: [
-    { valor: 'estandar', titulo: 'Estándar 48 × 40 in', detalle: 'Entrega inmediata' },
-    { valor: 'especial', titulo: 'Especial / tengo plano', detalle: 'Fabricada a tu medida' },
+    { valor: 'estandar', titulo: 'Estándar 48 × 40 in', detalle: 'Entrega inmediata', icono: 'tarima' as const },
+    { valor: 'especial', titulo: 'Especial / tengo plano', detalle: 'Fabricada a tu medida', icono: 'plano' as const },
   ],
 };
+
+// Mismo contenido que las tarjetas del catálogo (Productos.astro), para que la
+// recomendación del asesor nunca diga algo distinto del producto real.
+const recomendaciones = {
+  pallet: {
+    titulo: 'Tarima estándar 48 × 40 in',
+    cuerpo: 'Es la medida más usada en almacén, con stock listo para salir de inmediato.',
+    tags: ['Desde 100 piezas', 'Stock para urgencias', 'Hasta 8,000 al día'],
+    cta: 'Cotizar esta opción',
+  },
+  export: {
+    titulo: 'Tarima de exportación',
+    cuerpo: 'Lleva tratamiento térmico y sale lista para cruzar cualquier frontera.',
+    tags: ['ISPM-15 / NIMF-15', 'NOM-144-SEMARNAT', 'Secado controlado'],
+    cta: 'Cotizar esta opción',
+  },
+  custom: {
+    titulo: 'Tarima a la medida',
+    cuerpo: 'La fabricamos con tus dimensiones y la capacidad de carga que necesitas.',
+    tags: ['Tu plano o nuestro diseño', 'Desde 50 piezas', 'Lista en 3 a 4 días hábiles'],
+    cta: 'Subir mi plano',
+  },
+} as const;
 ---
 
 <section id="asesor" class="seccion asesor-rapido">
@@ -65,15 +88,26 @@ const pasoMedida = {
         </div>
 
         <div class="asesor-rapido__paso" data-paso="destino">
-          <span class="asesor-rapido__badge" data-badge="destino" aria-hidden="true">1</span>
+          <span class="asesor-rapido__badge" data-badge="destino" aria-hidden="true">
+            <span class="asesor-rapido__badge-num">1</span>
+            <Icono nombre="check" class="asesor-rapido__badge-check" />
+          </span>
           <div>
             <h3>{pasoDestino.titulo}</h3>
             <div class="asesor-rapido__opciones" role="radiogroup" aria-label={pasoDestino.titulo}>
               {
                 pasoDestino.opciones.map((o) => (
                   <button type="button" class="asesor-rapido__opcion" data-grupo="destino" data-valor={o.valor} aria-pressed="false">
-                    <strong>{o.titulo}</strong>
-                    <span>{o.detalle}</span>
+                    <span class="asesor-rapido__opcion-icono" aria-hidden="true">
+                      <Icono nombre={o.icono} />
+                    </span>
+                    <span class="asesor-rapido__opcion-texto">
+                      <strong>{o.titulo}</strong>
+                      <span>{o.detalle}</span>
+                    </span>
+                    <span class="asesor-rapido__opcion-check" aria-hidden="true">
+                      <Icono nombre="check" />
+                    </span>
                   </button>
                 ))
               }
@@ -82,15 +116,26 @@ const pasoMedida = {
         </div>
 
         <div class="asesor-rapido__paso" data-paso="medida">
-          <span class="asesor-rapido__badge" data-badge="medida" aria-hidden="true">2</span>
+          <span class="asesor-rapido__badge" data-badge="medida" aria-hidden="true">
+            <span class="asesor-rapido__badge-num">2</span>
+            <Icono nombre="check" class="asesor-rapido__badge-check" />
+          </span>
           <div>
             <h3>{pasoMedida.titulo}</h3>
             <div class="asesor-rapido__opciones" role="radiogroup" aria-label={pasoMedida.titulo}>
               {
                 pasoMedida.opciones.map((o) => (
                   <button type="button" class="asesor-rapido__opcion" data-grupo="medida" data-valor={o.valor} aria-pressed="false">
-                    <strong>{o.titulo}</strong>
-                    <span>{o.detalle}</span>
+                    <span class="asesor-rapido__opcion-icono" aria-hidden="true">
+                      <Icono nombre={o.icono} />
+                    </span>
+                    <span class="asesor-rapido__opcion-texto">
+                      <strong>{o.titulo}</strong>
+                      <span>{o.detalle}</span>
+                    </span>
+                    <span class="asesor-rapido__opcion-check" aria-hidden="true">
+                      <Icono nombre="check" />
+                    </span>
                   </button>
                 ))
               }
@@ -101,6 +146,7 @@ const pasoMedida = {
 
       <div class="asesor-rapido__resultado">
         <div class="asesor-rapido__escena3d" aria-hidden="true">
+          <p class="asesor-rapido__estado-chip" data-estado-chip>Esperando tus respuestas</p>
           {
             Object.entries(modelos).map(([clave, modelo]) => (
               <div
@@ -126,21 +172,21 @@ const pasoMedida = {
           }
         </div>
         <div class="asesor-rapido__estado">
-          <p class="asesor-rapido__estado-chip" data-estado-chip>Esperando tus respuestas</p>
           <p class="asesor-rapido__estado-eyebrow">Tu recomendación</p>
           <p class="asesor-rapido__estado-titulo" data-estado-titulo>Responde las dos preguntas</p>
           <p class="asesor-rapido__estado-cuerpo" data-estado-cuerpo>
             Te diremos qué tarima necesitas y podrás cotizarla con un clic.
           </p>
+          <ul class="asesor-rapido__tags" data-estado-tags hidden></ul>
           <a
-            class="boton boton--amarillo asesor-rapido__cta"
+            class="asesor-rapido__cta"
             data-resultado-link
             href={`https://wa.me/${telefono}`}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Icono nombre="whatsapp" />
             <span data-resultado-texto>Cotizar por WhatsApp</span>
+            <Icono nombre="flecha" />
           </a>
         </div>
       </div>
@@ -202,20 +248,19 @@ const pasoMedida = {
 
   .asesor-rapido__wizard {
     position: relative;
-    margin: var(--space-7) auto 0;
-    max-width: 58rem;
+    margin-top: var(--space-7);
     display: grid;
-    gap: var(--space-4);
-  }
-
-  .asesor-rapido__preguntas {
-    padding: var(--space-5) var(--space-5) var(--space-4);
+    overflow: hidden;
     background: linear-gradient(165deg, rgba(255, 171, 0, 0.09), rgba(255, 171, 0, 0.02) 60%), var(--superficie-oscura);
     border: 1.5px solid rgba(255, 171, 0, 0.35);
     border-radius: var(--radio-md);
     box-shadow:
       0 0 0 1px rgba(255, 171, 0, 0.06),
       0 28px 60px -32px rgba(255, 171, 0, 0.3);
+  }
+
+  .asesor-rapido__preguntas {
+    padding: var(--space-5) var(--space-5) var(--space-4);
   }
 
   .asesor-rapido__progreso-texto {
@@ -261,6 +306,12 @@ const pasoMedida = {
     transition: background var(--dur-base) var(--ease-estandar), color var(--dur-base) var(--ease-estandar);
   }
 
+  .asesor-rapido__badge :global(.asesor-rapido__badge-check) {
+    display: none;
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
   .asesor-rapido__badge[data-estado='activo'] {
     background: var(--azul);
     color: var(--amarillo);
@@ -269,6 +320,14 @@ const pasoMedida = {
   .asesor-rapido__badge[data-estado='hecho'] {
     background: var(--amarillo);
     color: var(--negro);
+  }
+
+  .asesor-rapido__badge[data-estado='hecho'] .asesor-rapido__badge-num {
+    display: none;
+  }
+
+  .asesor-rapido__badge[data-estado='hecho'] :global(.asesor-rapido__badge-check) {
+    display: block;
   }
 
   .asesor-rapido__paso h3 {
@@ -282,10 +341,18 @@ const pasoMedida = {
     gap: var(--space-3);
   }
 
+  @media (min-width: 420px) {
+    .asesor-rapido__opciones {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
   .asesor-rapido__opcion {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
+    align-items: flex-start;
+    gap: 0.6rem;
     text-align: left;
     padding: var(--space-3) var(--space-4);
     background: var(--superficie-oscura);
@@ -305,13 +372,44 @@ const pasoMedida = {
     cursor: not-allowed;
   }
 
-  .asesor-rapido__opcion strong {
+  .asesor-rapido__opcion-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.3rem;
+    color: var(--amarillo-suave);
+  }
+
+  .asesor-rapido__opcion-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .asesor-rapido__opcion-texto strong {
     font-weight: var(--peso-bold);
   }
 
-  .asesor-rapido__opcion span {
+  .asesor-rapido__opcion-texto span {
     font-size: var(--tamano-pequeno);
     color: rgba(255, 255, 255, 0.65);
+  }
+
+  .asesor-rapido__opcion-check {
+    display: none;
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    align-items: center;
+    justify-content: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--amarillo);
+    color: var(--negro);
+    font-size: 0.75rem;
   }
 
   .asesor-rapido__opcion[aria-pressed='true'] {
@@ -319,11 +417,20 @@ const pasoMedida = {
     background: rgba(255, 171, 0, 0.12);
   }
 
+  .asesor-rapido__opcion[aria-pressed='true'] .asesor-rapido__opcion-check {
+    display: flex;
+  }
+
   .asesor-rapido__resultado {
-    border-radius: var(--radio-md);
-    overflow: hidden;
     background: #000000;
-    border: 1px solid var(--borde-sobre-oscuro);
+    border-top: 1px solid var(--borde-sobre-oscuro);
+  }
+
+  @media (min-width: 860px) {
+    .asesor-rapido__resultado {
+      border-top: none;
+      border-left: 1px solid var(--borde-sobre-oscuro);
+    }
   }
 
   .asesor-rapido__escena3d {
@@ -331,7 +438,7 @@ const pasoMedida = {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 13rem;
+    min-height: 16rem;
     padding: var(--space-4);
     perspective: 1100px;
     background: radial-gradient(70% 70% at 50% 100%, rgba(255, 171, 0, 0.12), rgba(0, 0, 0, 0) 70%), #000000;
@@ -383,11 +490,19 @@ const pasoMedida = {
   }
 
   .asesor-rapido__estado-chip {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radio-pill);
+    background: rgba(10, 10, 10, 0.68);
+    backdrop-filter: blur(6px);
     font-size: var(--tamano-micro);
-    color: rgba(255, 255, 255, 0.6);
+    font-weight: var(--peso-bold);
+    color: rgba(255, 255, 255, 0.85);
   }
 
   .asesor-rapido__estado-chip::before {
@@ -418,8 +533,50 @@ const pasoMedida = {
     font-size: var(--tamano-pequeno);
   }
 
+  .asesor-rapido__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: var(--space-3);
+  }
+
+  .asesor-rapido__tags[hidden] {
+    display: none;
+  }
+
+  .asesor-rapido__tags :global(li) {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--borde-sobre-oscuro-fuerte);
+    border-radius: var(--radio-pill);
+    font-size: var(--tamano-micro);
+    color: rgba(255, 255, 255, 0.78);
+  }
+
   .asesor-rapido__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
     margin-top: var(--space-4);
+    padding: 0.85rem 1.5rem;
+    min-height: 48px;
+    border-radius: var(--radio-pill);
+    background: var(--blanco);
+    color: var(--carbon);
+    font-weight: var(--peso-bold);
+    font-size: var(--tamano-pequeno);
+    text-decoration: none;
+    transition: transform var(--dur-rapida) var(--ease-estandar), box-shadow var(--dur-rapida) var(--ease-estandar);
+  }
+
+  .asesor-rapido__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px -14px rgba(255, 255, 255, 0.35);
+  }
+
+  .asesor-rapido__cta :global(svg) {
+    width: 1.1em;
+    height: 1.1em;
   }
 
   .asesor-rapido__cta[hidden] {
@@ -447,6 +604,29 @@ const pasoMedida = {
   const telefono = '528183013487';
   const seccion = document.getElementById('asesor');
 
+  // Mismo contenido que recomendaciones en el frontmatter: un <script> de Astro
+  // corre como módulo aparte y no puede importar esas constantes directamente.
+  const recomendaciones = {
+    pallet: {
+      titulo: 'Tarima estándar 48 × 40 in',
+      cuerpo: 'Es la medida más usada en almacén, con stock listo para salir de inmediato.',
+      tags: ['Desde 100 piezas', 'Stock para urgencias', 'Hasta 8,000 al día'],
+      cta: 'Cotizar esta opción',
+    },
+    export: {
+      titulo: 'Tarima de exportación',
+      cuerpo: 'Lleva tratamiento térmico y sale lista para cruzar cualquier frontera.',
+      tags: ['ISPM-15 / NIMF-15', 'NOM-144-SEMARNAT', 'Secado controlado'],
+      cta: 'Cotizar esta opción',
+    },
+    custom: {
+      titulo: 'Tarima a la medida',
+      cuerpo: 'La fabricamos con tus dimensiones y la capacidad de carga que necesitas.',
+      tags: ['Tu plano o nuestro diseño', 'Desde 50 piezas', 'Lista en 3 a 4 días hábiles'],
+      cta: 'Subir mi plano',
+    },
+  } as const;
+
   if (seccion) {
     const estado: { destino: string | null; medida: string | null } = { destino: null, medida: null };
     const opcionesMedida = seccion.querySelectorAll<HTMLButtonElement>('[data-grupo="medida"]');
@@ -457,13 +637,18 @@ const pasoMedida = {
     const chip = seccion.querySelector<HTMLElement>('[data-estado-chip]');
     const estadoTitulo = seccion.querySelector<HTMLElement>('[data-estado-titulo]');
     const estadoCuerpo = seccion.querySelector<HTMLElement>('[data-estado-cuerpo]');
+    const tags = seccion.querySelector<HTMLElement>('[data-estado-tags]');
     const resultadoLink = seccion.querySelector<HTMLAnchorElement>('[data-resultado-link]');
     const resultadoTexto = seccion.querySelector<HTMLElement>('[data-resultado-texto]');
     const prototipos = seccion.querySelectorAll<HTMLElement>('.asesor-rapido__prot');
 
+    function clave(): keyof typeof recomendaciones {
+      return estado.medida === 'especial' ? 'custom' : estado.destino === 'exporta' ? 'export' : 'pallet';
+    }
+
     function actualizarModelo() {
-      const clave = estado.medida === 'especial' ? 'custom' : estado.destino === 'exporta' ? 'export' : 'pallet';
-      prototipos.forEach((p) => p.classList.toggle('activo', p.dataset.modelo === clave));
+      const activa = clave();
+      prototipos.forEach((p) => p.classList.toggle('activo', p.dataset.modelo === activa));
     }
 
     function actualizar() {
@@ -481,6 +666,7 @@ const pasoMedida = {
         if (chip) chip.textContent = 'Esperando tus respuestas';
         if (estadoTitulo) estadoTitulo.textContent = 'Responde las dos preguntas';
         if (estadoCuerpo) estadoCuerpo.textContent = 'Te diremos qué tarima necesitas y podrás cotizarla con un clic.';
+        if (tags) tags.hidden = true;
         if (resultadoLink) resultadoLink.hidden = true;
         return;
       }
@@ -489,22 +675,27 @@ const pasoMedida = {
         if (chip) chip.textContent = 'Falta 1 respuesta';
         if (estadoTitulo) estadoTitulo.textContent = '¿Qué medida necesitas?';
         if (estadoCuerpo) estadoCuerpo.textContent = 'Elige una medida para ver tu recomendación.';
+        if (tags) tags.hidden = true;
         if (resultadoLink) resultadoLink.hidden = true;
         return;
       }
 
+      const recomendacion = recomendaciones[clave()];
       const contexto =
         estado.destino === 'exporta' ? 'Exporto a EE. UU., Canadá u otro país.' : 'Es para uso nacional, se queda en México.';
-      const texto = estado.medida === 'especial' ? 'Subir mi plano' : 'Hablar con un asesor';
       const mensaje =
         estado.medida === 'especial'
           ? `Hola, necesito una tarima especial / a la medida. ${contexto} Les comparto mi plano por aquí.`
-          : `Hola, necesito una tarima estándar 48 × 40 in. ${contexto}`;
+          : `Hola, necesito ${recomendacion.titulo.toLowerCase()}. ${contexto}`;
 
-      if (chip) chip.textContent = 'Listo';
-      if (estadoTitulo) estadoTitulo.textContent = estado.medida === 'especial' ? 'Tarima a la medida' : 'Tarima estándar 48 × 40 in';
-      if (estadoCuerpo) estadoCuerpo.textContent = contexto;
-      if (resultadoTexto) resultadoTexto.textContent = texto;
+      if (chip) chip.textContent = 'Recomendación lista';
+      if (estadoTitulo) estadoTitulo.textContent = recomendacion.titulo;
+      if (estadoCuerpo) estadoCuerpo.textContent = recomendacion.cuerpo;
+      if (tags) {
+        tags.innerHTML = recomendacion.tags.map((t) => `<li>${t}</li>`).join('');
+        tags.hidden = false;
+      }
+      if (resultadoTexto) resultadoTexto.textContent = recomendacion.cta;
       if (resultadoLink) {
         resultadoLink.href = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
         resultadoLink.hidden = false;

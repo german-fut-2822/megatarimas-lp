@@ -149,9 +149,16 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
   }
 
   .tarjeta-img__prot {
-    position: relative;
+    /* Ancho fijo de 300px: es el lienzo de coordenadas de los cubos, no el
+       tamaño visual (ese lo da el scale). Si se queda en flujo, ese 300px
+       fuerza un ancho mínimo de contenido en toda la tarjeta y rompe el
+       cálculo de columnas del carrusel; absolute + centrado por transform
+       lo saca del cálculo de tamaño del padre. */
+    position: absolute;
+    left: 50%;
+    top: 50%;
     transform-style: preserve-3d;
-    transform: rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+    transform: translate(-50%, -50%) rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
     transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
     animation: tarjeta-img-giro 7s ease-in-out infinite alternate;
   }
@@ -162,7 +169,7 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
 
   .tarjeta-img:hover .tarjeta-img__prot {
     animation-play-state: paused;
-    transform: rotateX(-18deg) rotateY(-8deg) scale(calc(0.88 * var(--escala-modelo, 1)));
+    transform: translate(-50%, -50%) rotateX(-18deg) rotateY(-8deg) scale(calc(0.88 * var(--escala-modelo, 1)));
   }
 
   .tarjeta-img__cubo {
@@ -177,10 +184,10 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
 
   @keyframes tarjeta-img-giro {
     from {
-      transform: rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+      transform: translate(-50%, -50%) rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
     }
     to {
-      transform: rotateX(-27deg) rotateY(-24deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+      transform: translate(-50%, -50%) rotateX(-27deg) rotateY(-24deg) scale(calc(0.82 * var(--escala-modelo, 1)));
     }
   }
 
@@ -283,7 +290,7 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
     }
 
     .tarjeta-img:hover .tarjeta-img__prot {
-      transform: rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+      transform: translate(-50%, -50%) rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
     }
   }
 </style>

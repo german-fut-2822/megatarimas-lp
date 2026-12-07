@@ -116,47 +116,33 @@ const pasos: Paso[] = [
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
-    padding-left: 4rem;
   }
 
+  .proceso__media {
+    position: relative;
+    width: min(100%, 24rem);
+    margin: 1.5rem 0 0 1.5rem;
+  }
+
+  /* Círculo negro encajado en la esquina de la foto, como un resaque del
+     cuadro: mismo color que el fondo de la sección, para que se lea como un
+     corte, no como una insignia flotando encima. */
   .proceso__badge {
     position: absolute;
-    top: 0;
-    left: 1.3rem;
-    transform: translateX(-50%);
+    top: -1.5rem;
+    left: -1.5rem;
     z-index: 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 5rem;
+    height: 5rem;
     border-radius: 50%;
-    background: var(--azul);
+    background: var(--carbon);
     color: var(--amarillo);
     font-weight: var(--peso-extrabold);
-    font-size: 1.1rem;
-    border: 3px solid var(--carbon);
-    box-shadow: 0 0 0 3px rgba(255, 171, 0, 0.3);
-  }
-
-  /* Riel de la línea de tiempo: vertical en móvil, horizontal en escritorio */
-  .proceso__paso:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    background: var(--amarillo);
-    z-index: 1;
-  }
-
-  .proceso__paso:not(:last-child)::after {
-    top: 1.3rem;
-    left: 1.3rem;
-    width: 2px;
-    height: calc(100% + var(--space-7) - 1.3rem);
-    transform: translateX(-50%);
-  }
-
-  .proceso__media {
-    width: min(100%, 24rem);
+    font-size: 2.25rem;
+    box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.65);
   }
 
   .proceso__imagen {
@@ -209,31 +195,6 @@ const pasos: Paso[] = [
     .proceso__paso {
       align-items: center;
       text-align: center;
-      padding-top: 3.6rem;
-      padding-left: 0;
-    }
-
-    .proceso__badge {
-      left: 50%;
-    }
-
-    .proceso__paso:not(:last-child)::after {
-      top: 1.3rem;
-      left: 50%;
-      width: calc(100% + var(--space-5));
-      height: 2px;
-      transform: none;
-    }
-
-    .proceso__paso::before {
-      content: '';
-      position: absolute;
-      top: 2.6rem;
-      left: 50%;
-      width: 2px;
-      height: 1rem;
-      transform: translateX(-50%);
-      background: var(--amarillo);
     }
   }
 </style>
