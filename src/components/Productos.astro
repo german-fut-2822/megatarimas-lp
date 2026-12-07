@@ -171,6 +171,12 @@ const productos = [
   .productos__pista {
     min-width: 0;
     overflow: hidden;
+    /* Mientras desliza (autoplay o flecha), por diseño se asoma un borde de la
+       tarjeta vecina durante la transición: es lo esperado en un carrusel que
+       se mueve de forma continua. Este desvanecido funde ese asomo con el
+       fondo en vez de mostrarlo como un corte duro. */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--space-3), #000 calc(100% - var(--space-3)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--space-3), #000 calc(100% - var(--space-3)), transparent);
   }
 
   .productos__grid {
