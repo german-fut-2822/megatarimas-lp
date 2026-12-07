@@ -5,20 +5,6 @@ import Icono from './Icono.astro';
 
 const razones = [
   {
-    icono: 'produccion' as const,
-    numero: '8,000',
-    numeroEtiqueta: 'tarimas estándar al día',
-    titulo: 'Producción que no se detiene',
-    cuerpo: 'Hasta 8,000 tarimas estándar al día, listas para tu operación.',
-  },
-  {
-    icono: 'inventario' as const,
-    numero: '1,000 m²',
-    numeroEtiqueta: 'de materia prima almacenada',
-    titulo: 'Inventario para entregas inmediatas',
-    cuerpo: '1,000 m² de materia prima almacenada para responder rápido.',
-  },
-  {
     icono: 'secado' as const,
     titulo: 'Secado controlado',
     cuerpo: 'Menos humedad y más vida útil, sin deformaciones ni fallas.',
@@ -35,7 +21,7 @@ const razones = [
   <div class="contenedor">
     <div class="porque__principal rv rv--scale">
       <div class="seccion-cabecera seccion-cabecera--ancha porque__copy">
-        <span class="etiqueta-marca">POR QUÉ MEGA TARIMAS</span>
+        <span class="etiqueta-marca">Por qué Mega Tarimas</span>
         <h2 class="titulo-seccion">El proveedor de tarimas de madera que tu operación necesita</h2>
         <p class="texto-guia">Producción, inventario y entrega en una sola empresa.</p>
       </div>
@@ -52,20 +38,16 @@ const razones = [
       </div>
     </div>
 
-    <div class="porque__lista">
+    <div class="porque__razones rv" style={`--columnas:${razones.length}`}>
       {
-        razones.map((r, i) => (
-          <article class="porque__tarjeta rv" style={`transition-delay:${i * 80}ms`}>
+        razones.map((r) => (
+          <div class="porque__razon">
             <Icono nombre={r.icono} class="porque__icono" />
-            {r.numero ? (
-              <p class="porque__numero">
-                {r.numero}
-                <span>{r.numeroEtiqueta}</span>
-              </p>
-            ) : null}
-            <h3>{r.titulo}</h3>
-            <p>{r.cuerpo}</p>
-          </article>
+            <div>
+              <h3>{r.titulo}</h3>
+              <p>{r.cuerpo}</p>
+            </div>
+          </div>
         ))
       }
     </div>
@@ -131,73 +113,61 @@ const razones = [
     object-position: center;
   }
 
-  .porque__lista {
-    position: relative;
-    z-index: 3;
+  /* Franja de razones: a todo lo ancho de la sección, dividida por una regla
+     vertical (el mismo recurso de la rayita ámbar que ya usa .etiqueta-marca)
+     en vez de otra tarjeta con borde y sombra — con solo dos razones, una
+     tarjeta por lado se sentía como contenido pegado a una esquina. */
+  .porque__razones {
+    margin-top: var(--space-5);
     display: grid;
-    gap: var(--space-3);
     grid-template-columns: 1fr;
-    margin: calc(var(--space-4) * -1) var(--space-2) 0;
+    gap: var(--space-4);
   }
 
-  .porque__tarjeta {
-    height: 100%;
-    background: var(--superficie-oscura);
-    border-radius: var(--radio-md);
-    padding: var(--space-4);
-    border: 1px solid var(--borde-sobre-oscuro);
-    transition:
-      transform var(--dur-base) var(--ease-estandar),
-      border-color var(--dur-base) var(--ease-estandar);
-  }
-
-  .porque__tarjeta:hover {
-    transform: translateY(-5px);
-    border-color: var(--borde-sobre-oscuro-fuerte);
+  .porque__razon {
+    display: flex;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--borde-sobre-oscuro);
   }
 
   :global(.porque__icono) {
     width: 2.4rem;
     height: 2.4rem;
     padding: 0.55rem;
+    flex-shrink: 0;
     color: var(--amarillo-suave);
     background: transparent;
     border: 1.5px solid rgba(255, 171, 0, 0.4);
     border-radius: var(--radio-sm);
   }
 
-  .porque__numero {
-    margin-top: var(--space-2);
-    font-weight: var(--peso-extrabold);
-    font-size: clamp(1.9rem, 1.3vw + 1.6rem, 2.4rem);
-    color: var(--blanco);
-    line-height: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-
-  .porque__numero span {
-    font-weight: var(--peso-bold);
-    font-size: var(--tamano-pequeno);
-    color: rgba(255, 255, 255, 0.56);
-  }
-
-  .porque__tarjeta h3 {
-    margin-top: var(--space-2);
+  .porque__razon h3 {
     color: var(--blanco);
     font-size: var(--tamano-titulo-tarjeta);
   }
 
-  .porque__tarjeta p:last-child {
+  .porque__razon p {
     margin-top: 0.5rem;
     color: rgba(255, 255, 255, 0.6);
     font-size: var(--tamano-pequeno);
+    max-width: 32ch;
   }
 
   @media (min-width: 640px) {
-    .porque__lista {
-      grid-template-columns: repeat(2, 1fr);
+    .porque__razones {
+      grid-template-columns: repeat(var(--columnas, 2), 1fr);
+      gap: 0;
+    }
+
+    .porque__razon {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .porque__razon + .porque__razon {
+      padding-left: var(--space-5);
+      border-left: 1px solid var(--borde-sobre-oscuro);
     }
   }
 
@@ -213,21 +183,6 @@ const razones = [
 
     .porque__banner::after {
       background: linear-gradient(90deg, var(--azul) 0%, rgba(1, 58, 111, 0.62) 18%, rgba(1, 58, 111, 0) 56%);
-    }
-
-    .porque__lista {
-      grid-template-columns: repeat(4, 1fr);
-      margin: calc(var(--space-5) * -1) var(--space-4) 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .porque__tarjeta {
-      transition: none;
-    }
-
-    .porque__tarjeta:hover {
-      transform: none;
     }
   }
 </style>

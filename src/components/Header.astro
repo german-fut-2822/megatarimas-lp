@@ -4,18 +4,14 @@ import logo from '../assets/images/logo-mega-tarimas.png';
 import Icono from './Icono.astro';
 
 const enlaces = [
-  { href: '#tarimas', texto: 'Tarimas' },
-  { href: '#empaque', texto: 'Empaque' },
-  { href: '#madera', texto: 'Madera' },
+  { href: '#productos', texto: 'Productos' },
   { href: '#certificaciones', texto: 'Certificaciones' },
   { href: '#cobertura', texto: 'Cobertura' },
   { href: '#faq', texto: 'Preguntas' },
 ];
 
 const enlacesMovil = [
-  { href: '#tarimas', texto: 'Nuestras Tarimas' },
-  { href: '#empaque', texto: 'Empaque Industrial' },
-  { href: '#madera', texto: 'Madera Industrial' },
+  { href: '#productos', texto: 'Productos' },
   { href: '#por-que', texto: 'Por qué MEGA Tarimas' },
   { href: '#certificaciones', texto: 'Certificaciones' },
   { href: '#proceso', texto: 'Proceso de cotización' },
@@ -44,6 +40,9 @@ const enlacesMovil = [
     </nav>
 
     <div class="header__acciones">
+      <a class="header__telefono" href="tel:+528183316330" aria-label="Llamar al 81 8331 6330">
+        <Icono nombre="telefono" />
+      </a>
       <a class="boton boton--amarillo boton--compacto" href="#cotizacion">Cotizar Ahora</a>
       <button
         class="header__toggle"
@@ -138,6 +137,32 @@ const enlacesMovil = [
 
   .boton--compacto {
     display: none;
+  }
+
+  .header__telefono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--blanco);
+    border: 1px solid var(--borde-sobre-oscuro);
+    border-radius: var(--radio-pill);
+    transition:
+      border-color var(--dur-rapida) var(--ease-estandar),
+      color var(--dur-rapida) var(--ease-estandar);
+  }
+
+  .header__telefono:hover {
+    border-color: var(--amarillo);
+    color: var(--amarillo);
+  }
+
+  .header__telefono :global(svg) {
+    width: 20px;
+    height: 20px;
   }
 
   .header__toggle {

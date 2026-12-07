@@ -146,15 +146,20 @@ section[id] {
 .etiqueta-marca {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
-  background: transparent;
-  border: 1.5px solid rgba(255, 171, 0, 0.4);
+  gap: 0.65rem;
   color: var(--amarillo-suave);
   font-weight: var(--peso-bold);
   font-size: var(--tamano-pequeno);
-  letter-spacing: 0.02em;
-  padding: 0.4rem 1rem;
-  border-radius: var(--radio-pill);
+}
+
+.etiqueta-marca::before {
+  content: '';
+  display: inline-block;
+  width: 1.4rem;
+  height: 2px;
+  flex-shrink: 0;
+  border-radius: 1px;
+  background: var(--amarillo);
 }
 
 .titulo-seccion {

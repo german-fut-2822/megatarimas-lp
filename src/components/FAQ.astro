@@ -19,7 +19,7 @@ const preguntas = [
   },
   {
     q: '¿Atienden pedidos urgentes?',
-    a: 'Sí. Tenemos stock permanente y materia prima en almacén. Escríbenos por WhatsApp y te confirmamos disponibilidad al momento.',
+    a: 'Sí. Tenemos stock permanente y materia prima en almacén. <a href="https://wa.me/528183013487" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a> y te confirmamos disponibilidad al momento.',
   },
   {
     q: '¿Fabrican huacales y cajas de madera a la medida?',
@@ -49,7 +49,7 @@ const preguntas = [
 
   <div class="contenedor faq__grid">
     <div class="seccion-cabecera faq__copy rv rv--left">
-      <span class="etiqueta-marca">PREGUNTAS</span>
+      <span class="etiqueta-marca">Preguntas</span>
       <h2 class="titulo-seccion" style="margin-top:0.9rem">Preguntas frecuentes</h2>
     </div>
 
@@ -61,7 +61,7 @@ const preguntas = [
               <span>{item.q}</span>
               <Icono nombre="chevron" class="faq__chevron" />
             </summary>
-            <p>{item.a}</p>
+            <p set:html={item.a} />
           </details>
         ))
       }
@@ -172,6 +172,11 @@ const preguntas = [
     padding-bottom: var(--space-3);
     color: rgba(255, 255, 255, 0.76);
     max-width: 62ch;
+  }
+
+  .faq__item p :global(a) {
+    color: var(--amarillo-suave);
+    text-decoration: underline;
   }
 
   @media (min-width: 900px) {

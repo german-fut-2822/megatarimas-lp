@@ -1,9 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import heroImg from '../assets/images/real/hero.jpg';
-import nom from '../assets/certificaciones/nom.png';
-import ispm15 from '../assets/certificaciones/ispm-15.png';
-import iso9001 from '../assets/certificaciones/iso-9001.png';
 import Icono from './Icono.astro';
 import WoodGrain from './WoodGrain.astro';
 
@@ -12,12 +9,6 @@ const puntos = [
   'Diseño a la medida de tu carga',
   'Listas para exportación',
   'Madera brasileña, chilena, americana y nacional',
-];
-
-const certificaciones = [
-  { src: iso9001, alt: 'Logotipo ISO 9001:2015' },
-  { src: nom, alt: 'Logotipo NOM-144' },
-  { src: ispm15, alt: 'Sello IPPC ISPM 15 Certified' },
 ];
 ---
 
@@ -56,20 +47,9 @@ const certificaciones = [
     <div class="hero__texto">
       <h1 class="hero__titulo">Tarimas de madera a la medida de tu industria</h1>
       <p class="hero__parrafo">
-        Fabricantes de tarimas industriales de madera reforzadas y a la medida, tratadas
-        térmicamente para exportación. También fabricamos cajas, huacales y embalaje de madera,
-        y vendemos madera industrial y para el sector de la construcción.
+        Fabricantes de tarimas industriales de madera reforzadas y a la medida. Soluciones en
+        cajas, huacales y embalaje de madera.
       </p>
-
-      <div class="hero__certificaciones">
-        {
-          certificaciones.map((c) => (
-            <div class="hero__cert-chip">
-              <Image src={c.src} alt={c.alt} widths={[80, 120]} sizes="7rem" loading="eager" />
-            </div>
-          ))
-        }
-      </div>
 
       <ul class="hero__lista">
         {
@@ -155,7 +135,7 @@ const certificaciones = [
   }
 
   .hero__texto {
-    max-width: 40rem;
+    max-width: 52rem;
     animation: hero-contenido 900ms var(--ease-estandar) both;
   }
 
@@ -167,33 +147,10 @@ const certificaciones = [
   }
 
   .hero__parrafo {
-    margin-top: var(--space-3);
-    font-size: clamp(1rem, 0.94rem + 0.35vw, 1.15rem);
+    margin-top: var(--space-4);
+    font-size: clamp(1.1rem, 1rem + 0.6vw, 1.4rem);
     color: rgba(255, 255, 255, 0.92);
-    max-width: 46ch;
-  }
-
-  .hero__certificaciones {
-    margin-top: var(--space-3);
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .hero__cert-chip {
-    display: grid;
-    place-items: center;
-    height: 2.75rem;
-    padding-inline: 0.7rem;
-    background: var(--blanco);
-    border-radius: var(--radio-md);
-    box-shadow: var(--sombra-suave);
-  }
-
-  .hero__cert-chip :global(img) {
-    height: 1.6rem;
-    width: auto;
-    object-fit: contain;
+    max-width: 50ch;
   }
 
   .hero__lista {

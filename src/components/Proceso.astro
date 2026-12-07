@@ -1,15 +1,28 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import imgRequerimiento from '../assets/images/real/proceso-requerimiento.jpg';
 import imgDiseno from '../assets/images/real/proceso-diseno.jpg';
 import imgEntrega from '../assets/images/real/proceso-entrega.jpg';
 import Icono from './Icono.astro';
 
-const pasos = [
+interface Paso {
+  numero: string;
+  titulo: string;
+  cuerpo?: string;
+  opciones?: { etiqueta: string; texto: string }[];
+  imagen: ImageMetadata;
+  alt: string;
+}
+
+const pasos: Paso[] = [
   {
     numero: '1',
     titulo: 'Envíanos tu requerimiento',
-    cuerpo: 'Medidas, capacidad de carga, volumen mensual y destino.',
+    opciones: [
+      { etiqueta: 'Opción 1', texto: 'Envíanos medidas, capacidad de carga, volumen mensual y destino.' },
+      { etiqueta: 'Opción 2', texto: '¿Tienes tu plano? Lo fabricamos exacto.' },
+    ],
     imagen: imgRequerimiento,
     alt: 'Trabajador tomando las medidas de una tarima con una cinta métrica',
   },
@@ -54,7 +67,16 @@ const pasos = [
               />
             </div>
             <h3>{p.titulo}</h3>
-            <p>{p.cuerpo}</p>
+            {p.cuerpo && <p>{p.cuerpo}</p>}
+            {p.opciones && (
+              <ul class="proceso__opciones">
+                {p.opciones.map((o) => (
+                  <li>
+                    <strong>{o.etiqueta}:</strong> {o.texto}
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))
       }
@@ -155,6 +177,21 @@ const pasos = [
     margin-top: 0.5rem;
     color: rgba(255, 255, 255, 0.7);
     max-width: 32ch;
+  }
+
+  .proceso__opciones {
+    margin-top: 0.5rem;
+    display: grid;
+    gap: 0.35rem;
+    max-width: 32ch;
+  }
+
+  .proceso__opciones li {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .proceso__opciones strong {
+    color: var(--blanco);
   }
 
   .proceso__cta {

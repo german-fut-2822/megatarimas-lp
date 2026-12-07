@@ -1,0 +1,314 @@
+---
+import TarjetaConImagen from './TarjetaConImagen.astro';
+import TexturaFondo from './TexturaFondo.astro';
+import Icono from './Icono.astro';
+
+const productos = [
+  {
+    categoria: 'Tarimas',
+    titulo: 'Estándar 48 × 40 in',
+    cuerpo: 'Es la medida más usada en almacén y la producimos todos los días para pedidos de mayoreo.',
+    bullets: ['Desde 100 piezas', 'Stock para urgencias', 'Hasta 8,000 al día'],
+    modelo3d: 'pallet' as const,
+  },
+  {
+    categoria: 'Tarimas',
+    titulo: 'A la medida',
+    cuerpo: 'La fabricamos con tus dimensiones, la capacidad de carga que necesitas y los requisitos de tu línea.',
+    bullets: ['Tu plano o nuestro diseño', 'Desde 50 piezas', 'Lista en 3 a 4 días hábiles'],
+    modelo3d: 'custom' as const,
+  },
+  {
+    categoria: 'Exportación',
+    titulo: 'Tarimas de exportación',
+    cuerpo: 'Llevan tratamiento térmico y salen listas para cruzar cualquier frontera.',
+    bullets: ['ISPM-15 / NIMF-15', 'NOM-144-SEMARNAT', 'Secado controlado'],
+    modelo3d: 'export' as const,
+  },
+  {
+    categoria: 'Tarimas',
+    titulo: 'Tarimas automotrices',
+    cuerpo: 'Están hechas para mover maquinaria pesada, piezas y componentes.',
+    bullets: ['Alta capacidad de carga', 'Medidas exactas para línea', 'Opción con tratamiento HT'],
+    modelo3d: 'auto' as const,
+  },
+  {
+    categoria: 'Empaque',
+    titulo: 'Cajas y huacales',
+    cuerpo: 'Protegen tu carga frágil o de alto valor contra golpes y vibraciones.',
+    bullets: ['Diseño 100% a la medida', 'Para envío nacional o exportación', 'Con tratamiento HT'],
+    modelo3d: 'crate' as const,
+  },
+  {
+    categoria: 'Madera',
+    titulo: 'Madera industrial',
+    cuerpo: 'Te vendemos pino para fabricar o reparar tarimas y para empaque.',
+    bullets: ['Madera cepillada', 'Triplay industrial', 'Con tratamiento térmico'],
+    modelo3d: 'lumber' as const,
+  },
+  {
+    categoria: 'Madera',
+    titulo: 'Madera para construcción',
+    cuerpo: 'Te surtimos madera para estructuras, cimbra y encofrados.',
+    bullets: ['Distintas medidas', 'Disponibilidad inmediata', 'Origen: Brasil, Chile, EE. UU. y México'],
+    modelo3d: 'lumber' as const,
+  },
+];
+---
+
+<section id="productos" class="seccion productos">
+  <TexturaFondo intensidad={0.16} posicion="center 42%" oscuro />
+  <div class="contenedor">
+    <div class="productos__cabecera rv rv--left">
+      <div class="seccion-cabecera">
+        <span class="etiqueta-marca">Productos</span>
+        <h2 class="titulo-seccion" style="margin-top:0.9rem; color:var(--blanco)">
+          Todo el empaque de madera que tu operación necesita
+        </h2>
+        <p class="texto-guia" style="color:rgba(255,255,255,0.8)">
+          Tarimas, embalaje de exportación, cajas, huacales y madera industrial, fabricados en nuestra
+          planta de Monterrey.
+        </p>
+      </div>
+    </div>
+
+    <div class="productos__carrusel">
+      <button type="button" class="productos__flecha productos__flecha--prev" data-dir="-1" aria-label="Producto anterior">
+        <Icono nombre="flecha" />
+      </button>
+
+      <div class="productos__pista">
+        <div class="productos__grid" data-carrusel>
+          {
+            productos.map((p, i) => (
+              <div class="rv rv--scale" style={`transition-delay:${i * 70}ms`}>
+                <TarjetaConImagen titulo={p.titulo} categoria={p.categoria} bullets={p.bullets} modelo3d={p.modelo3d}>
+                  {p.cuerpo}
+                </TarjetaConImagen>
+              </div>
+            ))
+          }
+          {/* Copia idéntica para que el loop del carrusel no tenga que "saltar" al inicio: oculta de lectores de pantalla y del tabulado. */}
+          <div style="display:contents" aria-hidden="true" inert>
+            {
+              productos.map((p) => (
+                <div>
+                  <TarjetaConImagen titulo={p.titulo} categoria={p.categoria} bullets={p.bullets} modelo3d={p.modelo3d}>
+                    {p.cuerpo}
+                  </TarjetaConImagen>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="productos__flecha productos__flecha--next" data-dir="1" aria-label="Siguiente producto">
+        <Icono nombre="flecha" />
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .productos {
+    position: relative;
+    isolation: isolate;
+    background: var(--carbon);
+    overflow: hidden;
+  }
+
+  .productos > .contenedor {
+    position: relative;
+    z-index: 1;
+  }
+
+  .productos__cabecera {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .productos__carrusel {
+    margin-top: var(--space-4);
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .productos__flecha {
+    display: none;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: transparent;
+    border: 1.5px solid var(--borde-sobre-oscuro-fuerte);
+    color: var(--blanco);
+    transition:
+      border-color var(--dur-rapida) var(--ease-estandar),
+      color var(--dur-rapida) var(--ease-estandar);
+  }
+
+  .productos__flecha:hover {
+    border-color: var(--amarillo);
+    color: var(--amarillo);
+  }
+
+  .productos__flecha :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .productos__flecha--prev :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .productos__pista {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .productos__grid {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    padding-block: var(--space-3) var(--space-2);
+    margin-block: calc(var(--space-3) * -1) calc(var(--space-2) * -1);
+    scrollbar-width: none;
+  }
+
+  .productos__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .productos__grid > * {
+    flex: 0 0 86%;
+  }
+
+  @media (min-width: 640px) {
+    .productos__grid > * {
+      flex: 0 0 calc((100% - var(--space-4)) / 2);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .productos__carrusel {
+      grid-template-columns: auto 1fr auto;
+    }
+
+    .productos__flecha {
+      display: flex;
+    }
+
+    .productos__grid > * {
+      flex: 0 0 calc((100% - var(--space-4) * 2) / 3);
+    }
+  }
+</style>
+
+<script>
+  const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-carrusel]').forEach((carrusel) => {
+    const seccion = carrusel.closest('.productos');
+    const flechas = seccion?.querySelectorAll<HTMLButtonElement>('.productos__flecha') ?? [];
+
+    // Mientras una página se está animando, un segundo clic no debe lanzar
+    // otro avance encima.
+    let animando = false;
+
+    // El track tiene el set real + una copia idéntica. Al asentar, si ya
+    // cruzamos el ancho de un set lo restamos de golpe sin animar: como el
+    // contenido se repite, el ajuste es invisible y el carrusel nunca
+    // "regresa" al inicio.
+    function normalizar() {
+      animando = false;
+
+      const ancho = carrusel.scrollWidth / 2;
+      if (ancho > 0) {
+        if (carrusel.scrollLeft >= ancho) carrusel.scrollLeft -= ancho;
+        else if (carrusel.scrollLeft < 0) carrusel.scrollLeft += ancho;
+      }
+
+      // carrusel.clientWidth está truncado a entero, así que un avance se
+      // desalinea por una fracción de px en cada vuelta. Al asentar, se ajusta
+      // al borde de tarjeta más cercano para que nunca quede una rebanada.
+      const tarjeta = carrusel.querySelector<HTMLElement>(':scope > *');
+      if (!tarjeta) return;
+      const paso = tarjeta.getBoundingClientRect().width + parseFloat(getComputedStyle(carrusel).gap || '0');
+      if (paso > 0) carrusel.scrollLeft = Math.round(carrusel.scrollLeft / paso) * paso;
+    }
+
+    // Ajuste tras un arrastre manual (el avance programático ya llama a
+    // normalizar() directamente al terminar su propia animación).
+    carrusel.addEventListener('scrollend', () => {
+      if (!animando) normalizar();
+    });
+
+    const DURACION = 380; // ms: fija y rápida, sin depender del smooth-scroll nativo (su duración varía por navegador/distancia)
+    const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
+    function avanzar(dir: number) {
+      if (animando) return;
+      animando = true;
+      const inicio = carrusel.scrollLeft;
+      const distancia = carrusel.clientWidth * dir;
+      const t0 = performance.now();
+
+      function cuadro(ahora: number) {
+        const p = Math.min((ahora - t0) / DURACION, 1);
+        carrusel.scrollLeft = inicio + distancia * easeOutCubic(p);
+        if (p < 1) requestAnimationFrame(cuadro);
+        else normalizar();
+      }
+      requestAnimationFrame(cuadro);
+    }
+
+    flechas.forEach((boton) => {
+      boton.addEventListener('click', () => {
+        pausar();
+        avanzar(Number(boton.dataset.dir));
+        programarReanudar();
+      });
+    });
+
+    if (reducirMovimiento) return;
+
+    let temporizador: ReturnType<typeof setInterval> | null = null;
+    let reanudarId: ReturnType<typeof setTimeout> | null = null;
+
+    function iniciar() {
+      if (temporizador) return;
+      temporizador = setInterval(() => avanzar(1), 2400);
+    }
+
+    function pausar() {
+      if (temporizador) {
+        clearInterval(temporizador);
+        temporizador = null;
+      }
+      if (reanudarId) clearTimeout(reanudarId);
+    }
+
+    function programarReanudar() {
+      if (reanudarId) clearTimeout(reanudarId);
+      reanudarId = setTimeout(iniciar, 2500);
+    }
+
+    carrusel.addEventListener('pointerenter', pausar);
+    carrusel.addEventListener('pointerleave', programarReanudar);
+    carrusel.addEventListener('pointerdown', pausar);
+    carrusel.addEventListener('touchstart', pausar, { passive: true });
+
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => (entry.isIntersecting ? iniciar() : pausar())),
+      { threshold: 0.3 }
+    );
+    observer.observe(carrusel);
+  });
+</script>

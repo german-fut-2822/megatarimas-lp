@@ -1,13 +1,25 @@
 ---
 // Contenido exacto de la sección "Asesor rápido" del Sites. La nota de diseño
-// pedía mostrarla como línea de tiempo: reutiliza el patrón de insignia +
-// riel numerado que ya usa Proceso.astro.
+// pide manejarlo como un wizard de preguntas con un panel de resultado fijo al
+// lado (en vez de la línea de tiempo anterior), para no dejar vacío el lado derecho.
 import { Image } from 'astro:assets';
 import imgFondo from '../assets/images/real/asesor-rapido.jpg';
 import Icono from './Icono.astro';
 import WoodGrain from './WoodGrain.astro';
+import { generarModelo3D } from '../data/modelos3d';
 
 const telefono = '528183013487';
+// La escena reacciona a las respuestas: estándar, de exportación (sellos HT) o a la
+// medida (apilada). Las 3 se renderizan y solo una queda visible, para no depender de
+// recrear la geometría 3D en el cliente.
+const modelos = {
+  pallet: generarModelo3D('pallet'),
+  export: generarModelo3D('export'),
+  custom: generarModelo3D('custom'),
+} as const;
+const escalas = Object.fromEntries(
+  Object.entries(modelos).map(([clave, m]) => [clave, Math.sqrt(57 / m.alto)])
+) as Record<keyof typeof modelos, number>;
 
 const pasoDestino = {
   titulo: '¿Tu carga sale de México?',
@@ -41,54 +53,96 @@ const pasoMedida = {
   </div>
   <div class="contenedor">
     <div class="seccion-cabecera rv">
-      <span class="etiqueta-marca">ASESOR RÁPIDO</span>
+      <span class="etiqueta-marca">Asesor rápido</span>
       <h2 class="titulo-seccion" style="color:var(--blanco)">¿No sabes qué tarima pedir? Te ayudamos a elegir.</h2>
     </div>
 
-    <div class="asesor-rapido__panel rv">
-      <ol class="asesor-rapido__linea">
-        <li class="asesor-rapido__paso" data-paso="destino">
-          <span class="asesor-rapido__badge" aria-hidden="true">1</span>
-          <h3>{pasoDestino.titulo}</h3>
-          <div class="asesor-rapido__opciones" role="radiogroup" aria-label={pasoDestino.titulo}>
-            {
-              pasoDestino.opciones.map((o) => (
-                <button type="button" class="asesor-rapido__opcion" data-grupo="destino" data-valor={o.valor} aria-pressed="false">
-                  <strong>{o.titulo}</strong>
-                  <span>{o.detalle}</span>
-                </button>
-              ))
-            }
-          </div>
-        </li>
+    <div class="asesor-rapido__wizard rv">
+      <div class="asesor-rapido__preguntas">
+        <p class="asesor-rapido__progreso-texto" data-progreso-texto>0 de 2 respuestas</p>
+        <div class="asesor-rapido__progreso" aria-hidden="true">
+          <div class="asesor-rapido__progreso-barra" data-progreso-barra></div>
+        </div>
 
-        <li class="asesor-rapido__paso" data-paso="medida">
-          <span class="asesor-rapido__badge" aria-hidden="true">2</span>
-          <h3>{pasoMedida.titulo}</h3>
-          <div class="asesor-rapido__opciones" role="radiogroup" aria-label={pasoMedida.titulo}>
-            {
-              pasoMedida.opciones.map((o) => (
-                <button type="button" class="asesor-rapido__opcion" data-grupo="medida" data-valor={o.valor} aria-pressed="false">
-                  <strong>{o.titulo}</strong>
-                  <span>{o.detalle}</span>
-                </button>
-              ))
-            }
+        <div class="asesor-rapido__paso" data-paso="destino">
+          <span class="asesor-rapido__badge" data-badge="destino" aria-hidden="true">1</span>
+          <div>
+            <h3>{pasoDestino.titulo}</h3>
+            <div class="asesor-rapido__opciones" role="radiogroup" aria-label={pasoDestino.titulo}>
+              {
+                pasoDestino.opciones.map((o) => (
+                  <button type="button" class="asesor-rapido__opcion" data-grupo="destino" data-valor={o.valor} aria-pressed="false">
+                    <strong>{o.titulo}</strong>
+                    <span>{o.detalle}</span>
+                  </button>
+                ))
+              }
+            </div>
           </div>
-        </li>
-      </ol>
+        </div>
+
+        <div class="asesor-rapido__paso" data-paso="medida">
+          <span class="asesor-rapido__badge" data-badge="medida" aria-hidden="true">2</span>
+          <div>
+            <h3>{pasoMedida.titulo}</h3>
+            <div class="asesor-rapido__opciones" role="radiogroup" aria-label={pasoMedida.titulo}>
+              {
+                pasoMedida.opciones.map((o) => (
+                  <button type="button" class="asesor-rapido__opcion" data-grupo="medida" data-valor={o.valor} aria-pressed="false">
+                    <strong>{o.titulo}</strong>
+                    <span>{o.detalle}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="asesor-rapido__resultado">
-        <a
-          class="boton boton--amarillo"
-          data-resultado-link
-          href={`https://wa.me/${telefono}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Icono nombre="whatsapp" />
-          <span data-resultado-texto>Cotizar por WhatsApp</span>
-        </a>
+        <div class="asesor-rapido__escena3d" aria-hidden="true">
+          {
+            Object.entries(modelos).map(([clave, modelo]) => (
+              <div
+                class="asesor-rapido__prot"
+                data-modelo={clave}
+                style={`width:300px;height:${modelo.alto}px;--escala-modelo:${escalas[clave as keyof typeof modelos]}`}
+              >
+                {modelo.cubos.map((c) => (
+                  <div
+                    class="asesor-rapido__cubo"
+                    style={`left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;transform:translateZ(${c.z}px)`}
+                  >
+                    {c.faces.map((f) => (
+                      <div
+                        class="asesor-rapido__cara"
+                        style={`left:${f.l}px;top:${f.t}px;width:${f.w}px;height:${f.h}px;background:${f.bg};transform:${f.tr}`}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+        <div class="asesor-rapido__estado">
+          <p class="asesor-rapido__estado-chip" data-estado-chip>Esperando tus respuestas</p>
+          <p class="asesor-rapido__estado-eyebrow">Tu recomendación</p>
+          <p class="asesor-rapido__estado-titulo" data-estado-titulo>Responde las dos preguntas</p>
+          <p class="asesor-rapido__estado-cuerpo" data-estado-cuerpo>
+            Te diremos qué tarima necesitas y podrás cotizarla con un clic.
+          </p>
+          <a
+            class="boton boton--amarillo asesor-rapido__cta"
+            data-resultado-link
+            href={`https://wa.me/${telefono}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icono nombre="whatsapp" />
+            <span data-resultado-texto>Cotizar por WhatsApp</span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -146,10 +200,15 @@ const pasoMedida = {
     }
   }
 
-  .asesor-rapido__panel {
+  .asesor-rapido__wizard {
     position: relative;
-    margin-top: var(--space-7);
-    max-width: 40rem;
+    margin: var(--space-7) auto 0;
+    max-width: 58rem;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .asesor-rapido__preguntas {
     padding: var(--space-5) var(--space-5) var(--space-4);
     background: linear-gradient(165deg, rgba(255, 171, 0, 0.09), rgba(255, 171, 0, 0.02) 60%), var(--superficie-oscura);
     border: 1.5px solid rgba(255, 171, 0, 0.35);
@@ -159,47 +218,57 @@ const pasoMedida = {
       0 28px 60px -32px rgba(255, 171, 0, 0.3);
   }
 
-  .asesor-rapido__linea {
-    position: relative;
-    display: grid;
-    gap: var(--space-6);
+  .asesor-rapido__progreso-texto {
+    font-size: var(--tamano-pequeno);
+    font-weight: var(--peso-bold);
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .asesor-rapido__progreso {
+    margin-top: 0.5rem;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+
+  .asesor-rapido__progreso-barra {
+    height: 100%;
+    width: 0%;
+    background: var(--amarillo);
+    transition: width var(--dur-base) var(--ease-estandar);
   }
 
   .asesor-rapido__paso {
     position: relative;
-    padding-left: 4rem;
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
   }
 
   .asesor-rapido__badge {
-    position: absolute;
-    top: 0;
-    left: 1.3rem;
-    transform: translateX(-50%);
-    z-index: 2;
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 2.2rem;
+    height: 2.2rem;
     border-radius: 50%;
-    background: var(--azul);
-    color: var(--amarillo);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.5);
     font-weight: var(--peso-extrabold);
-    font-size: 1.1rem;
-    border: 3px solid var(--carbon);
-    box-shadow: 0 0 0 3px rgba(255, 171, 0, 0.3);
+    font-size: 1rem;
+    transition: background var(--dur-base) var(--ease-estandar), color var(--dur-base) var(--ease-estandar);
   }
 
-  .asesor-rapido__paso:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 1.3rem;
-    left: 1.3rem;
-    width: 2px;
-    height: calc(100% + var(--space-6) - 1.3rem);
-    transform: translateX(-50%);
+  .asesor-rapido__badge[data-estado='activo'] {
+    background: var(--azul);
+    color: var(--amarillo);
+  }
+
+  .asesor-rapido__badge[data-estado='hecho'] {
     background: var(--amarillo);
-    z-index: 1;
+    color: var(--negro);
   }
 
   .asesor-rapido__paso h3 {
@@ -224,11 +293,16 @@ const pasoMedida = {
     border-radius: var(--radio-md);
     color: var(--blanco);
     cursor: pointer;
-    transition: border-color 200ms var(--ease-estandar), background 200ms var(--ease-estandar);
+    transition: border-color 200ms var(--ease-estandar), background 200ms var(--ease-estandar), opacity 200ms var(--ease-estandar);
   }
 
   .asesor-rapido__opcion:hover {
     border-color: rgba(255, 171, 0, 0.5);
+  }
+
+  .asesor-rapido__opcion:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
 
   .asesor-rapido__opcion strong {
@@ -246,36 +320,125 @@ const pasoMedida = {
   }
 
   .asesor-rapido__resultado {
-    margin-top: var(--space-6);
+    border-radius: var(--radio-md);
+    overflow: hidden;
+    background: #000000;
+    border: 1px solid var(--borde-sobre-oscuro);
   }
 
-  @media (min-width: 540px) {
-    .asesor-rapido__opciones {
-      grid-template-columns: repeat(2, 1fr);
+  .asesor-rapido__escena3d {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 13rem;
+    padding: var(--space-4);
+    perspective: 1100px;
+    background: radial-gradient(70% 70% at 50% 100%, rgba(255, 171, 0, 0.12), rgba(0, 0, 0, 0) 70%), #000000;
+  }
+
+  .asesor-rapido__prot {
+    position: relative;
+    display: none;
+    transform-style: preserve-3d;
+    transform: rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+    animation: asesor-rapido-giro 7s ease-in-out infinite alternate;
+  }
+
+  .asesor-rapido__prot.activo {
+    display: block;
+  }
+
+  .asesor-rapido__prot * {
+    transform-style: preserve-3d;
+  }
+
+  .asesor-rapido__cubo {
+    position: absolute;
+    transform-style: preserve-3d;
+  }
+
+  .asesor-rapido__cara {
+    position: absolute;
+    box-shadow: inset 0 0 0 1px rgba(60, 40, 15, 0.18);
+  }
+
+  @keyframes asesor-rapido-giro {
+    from {
+      transform: rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+    }
+    to {
+      transform: rotateX(-27deg) rotateY(-24deg) scale(calc(0.82 * var(--escala-modelo, 1)));
     }
   }
 
-  /* Sin JS no hay manera de "completar" el flujo: se deja todo visible y el
-     CTA cae a su destino genérico (ver no-js en Layout.astro). */
-  :global(.js) .asesor-rapido__paso[data-paso='medida'],
-  :global(.js) .asesor-rapido__resultado {
-    opacity: 0;
-    transform: translateY(12px);
-    pointer-events: none;
-    transition: opacity 450ms var(--ease-estandar), transform 450ms var(--ease-estandar);
-  }
-
-  :global(.js) .asesor-rapido__paso[data-paso='medida'].asesor-rapido__paso--visible,
-  :global(.js) .asesor-rapido__resultado.asesor-rapido__resultado--visible {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    :global(.js) .asesor-rapido__paso[data-paso='medida'],
-    :global(.js) .asesor-rapido__resultado {
-      transition: none;
+    .asesor-rapido__prot {
+      animation: none;
+    }
+  }
+
+  .asesor-rapido__estado {
+    padding: var(--space-4) var(--space-5) var(--space-5);
+  }
+
+  .asesor-rapido__estado-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--tamano-micro);
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .asesor-rapido__estado-chip::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--amarillo);
+  }
+
+  .asesor-rapido__estado-eyebrow {
+    margin-top: var(--space-3);
+    color: var(--amarillo-suave);
+    font-weight: var(--peso-bold);
+    font-size: var(--tamano-micro);
+  }
+
+  .asesor-rapido__estado-titulo {
+    margin-top: 0.3rem;
+    color: var(--blanco);
+    font-size: var(--tamano-titulo-tarjeta);
+    font-weight: var(--peso-extrabold);
+  }
+
+  .asesor-rapido__estado-cuerpo {
+    margin-top: 0.4rem;
+    color: rgba(255, 255, 255, 0.64);
+    font-size: var(--tamano-pequeno);
+  }
+
+  .asesor-rapido__cta {
+    margin-top: var(--space-4);
+  }
+
+  .asesor-rapido__cta[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 860px) {
+    .asesor-rapido__wizard {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: stretch;
+    }
+
+    .asesor-rapido__resultado {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .asesor-rapido__escena3d {
+      flex: 1;
     }
   }
 </style>
@@ -286,13 +449,50 @@ const pasoMedida = {
 
   if (seccion) {
     const estado: { destino: string | null; medida: string | null } = { destino: null, medida: null };
-    const pasoMedida = seccion.querySelector<HTMLElement>('[data-paso="medida"]');
-    const resultado = seccion.querySelector<HTMLElement>('.asesor-rapido__resultado');
+    const opcionesMedida = seccion.querySelectorAll<HTMLButtonElement>('[data-grupo="medida"]');
+    const barraProgreso = seccion.querySelector<HTMLElement>('[data-progreso-barra]');
+    const textoProgreso = seccion.querySelector<HTMLElement>('[data-progreso-texto]');
+    const badgeDestino = seccion.querySelector<HTMLElement>('[data-badge="destino"]');
+    const badgeMedida = seccion.querySelector<HTMLElement>('[data-badge="medida"]');
+    const chip = seccion.querySelector<HTMLElement>('[data-estado-chip]');
+    const estadoTitulo = seccion.querySelector<HTMLElement>('[data-estado-titulo]');
+    const estadoCuerpo = seccion.querySelector<HTMLElement>('[data-estado-cuerpo]');
     const resultadoLink = seccion.querySelector<HTMLAnchorElement>('[data-resultado-link]');
     const resultadoTexto = seccion.querySelector<HTMLElement>('[data-resultado-texto]');
+    const prototipos = seccion.querySelectorAll<HTMLElement>('.asesor-rapido__prot');
 
-    function actualizarResultado() {
-      if (!estado.destino || !estado.medida || !resultado || !resultadoLink || !resultadoTexto) return;
+    function actualizarModelo() {
+      const clave = estado.medida === 'especial' ? 'custom' : estado.destino === 'exporta' ? 'export' : 'pallet';
+      prototipos.forEach((p) => p.classList.toggle('activo', p.dataset.modelo === clave));
+    }
+
+    function actualizar() {
+      actualizarModelo();
+      const respondidas = Number(!!estado.destino) + Number(!!estado.medida);
+      if (textoProgreso) textoProgreso.textContent = `${respondidas} de 2 respuestas`;
+      if (barraProgreso) barraProgreso.style.width = `${(respondidas / 2) * 100}%`;
+
+      badgeDestino?.setAttribute('data-estado', estado.destino ? 'hecho' : 'activo');
+      badgeMedida?.setAttribute('data-estado', !estado.destino ? '' : estado.medida ? 'hecho' : 'activo');
+
+      opcionesMedida.forEach((b) => (b.disabled = !estado.destino));
+
+      if (!estado.destino) {
+        if (chip) chip.textContent = 'Esperando tus respuestas';
+        if (estadoTitulo) estadoTitulo.textContent = 'Responde las dos preguntas';
+        if (estadoCuerpo) estadoCuerpo.textContent = 'Te diremos qué tarima necesitas y podrás cotizarla con un clic.';
+        if (resultadoLink) resultadoLink.hidden = true;
+        return;
+      }
+
+      if (!estado.medida) {
+        if (chip) chip.textContent = 'Falta 1 respuesta';
+        if (estadoTitulo) estadoTitulo.textContent = '¿Qué medida necesitas?';
+        if (estadoCuerpo) estadoCuerpo.textContent = 'Elige una medida para ver tu recomendación.';
+        if (resultadoLink) resultadoLink.hidden = true;
+        return;
+      }
+
       const contexto =
         estado.destino === 'exporta' ? 'Exporto a EE. UU., Canadá u otro país.' : 'Es para uso nacional, se queda en México.';
       const texto = estado.medida === 'especial' ? 'Subir mi plano' : 'Hablar con un asesor';
@@ -301,13 +501,19 @@ const pasoMedida = {
           ? `Hola, necesito una tarima especial / a la medida. ${contexto} Les comparto mi plano por aquí.`
           : `Hola, necesito una tarima estándar 48 × 40 in. ${contexto}`;
 
-      resultadoTexto.textContent = texto;
-      resultadoLink.href = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
-      resultado.classList.add('asesor-rapido__resultado--visible');
+      if (chip) chip.textContent = 'Listo';
+      if (estadoTitulo) estadoTitulo.textContent = estado.medida === 'especial' ? 'Tarima a la medida' : 'Tarima estándar 48 × 40 in';
+      if (estadoCuerpo) estadoCuerpo.textContent = contexto;
+      if (resultadoTexto) resultadoTexto.textContent = texto;
+      if (resultadoLink) {
+        resultadoLink.href = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+        resultadoLink.hidden = false;
+      }
     }
 
     seccion.querySelectorAll<HTMLButtonElement>('.asesor-rapido__opcion').forEach((boton) => {
       boton.addEventListener('click', () => {
+        if (boton.disabled) return;
         const grupo = boton.dataset.grupo as 'destino' | 'medida';
         const valor = boton.dataset.valor ?? null;
         estado[grupo] = valor;
@@ -316,12 +522,10 @@ const pasoMedida = {
           b.setAttribute('aria-pressed', String(b === boton));
         });
 
-        if (grupo === 'destino') {
-          pasoMedida?.classList.add('asesor-rapido__paso--visible');
-        }
-
-        actualizarResultado();
+        actualizar();
       });
     });
+
+    actualizar();
   }
 </script>

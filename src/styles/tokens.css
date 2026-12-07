@@ -37,7 +37,7 @@
   --peso-bold: 700;
   --peso-extrabold: 800;
 
-  --tamano-display: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
+  --tamano-display: clamp(2.5rem, 1.7rem + 3.2vw, 4.25rem);
   --tamano-h2: clamp(2rem, 1.72rem + 1.25vw, 2.75rem);
   --tamano-h3: clamp(1.3rem, 1.18rem + 0.5vw, 1.6rem);
   --tamano-titulo-tarjeta: clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem);

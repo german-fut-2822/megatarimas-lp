@@ -5,6 +5,7 @@ const cifras = [
   { icono: 'calendario' as const, etiqueta: 'Desde', numero: '2005', cuerpo: 'Más de 21 años haciendo tarimas.' },
   { icono: 'produccion' as const, etiqueta: 'Capacidad', numero: '8,000', cuerpo: 'Tarimas estándar al día.' },
   { icono: 'equipo' as const, etiqueta: 'Equipo', numero: '+70', cuerpo: 'Operadores especializados.' },
+  { icono: 'inventario' as const, etiqueta: 'Inventario', numero: '1,000m²', cuerpo: 'de materia prima.' },
 ];
 ---
 
@@ -49,6 +50,24 @@ const cifras = [
     background: var(--superficie-oscura);
     border: 1px solid var(--borde-sobre-oscuro);
     border-radius: var(--radio-md);
+    transition:
+      transform var(--dur-base) var(--ease-estandar),
+      border-color var(--dur-base) var(--ease-estandar);
+  }
+
+  .estadisticas__item:hover {
+    transform: translateY(-4px);
+    border-color: var(--borde-sobre-oscuro-fuerte);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .estadisticas__item {
+      transition: none;
+    }
+
+    .estadisticas__item:hover {
+      transform: none;
+    }
   }
 
   .estadisticas__fila {
@@ -128,9 +147,15 @@ const cifras = [
     font-size: var(--tamano-pequeno);
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 480px) {
     .estadisticas__grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 880px) {
+    .estadisticas__grid {
+      grid-template-columns: repeat(4, 1fr);
     }
   }
 </style>

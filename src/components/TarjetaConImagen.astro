@@ -1,36 +1,92 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { generarModelo3D, type TipoModelo3D } from '../data/modelos3d';
+import Icono from './Icono.astro';
 
 interface Props {
   titulo: string;
-  imagen: ImageMetadata;
-  alt: string;
+  categoria?: string;
+  imagen?: ImageMetadata;
+  alt?: string;
+  bullets?: string[];
+  modelo3d?: TipoModelo3D;
 }
 
-const { titulo, imagen, alt } = Astro.props;
+const { titulo, categoria, imagen, alt, bullets, modelo3d } = Astro.props;
+const modelo = modelo3d ? generarModelo3D(modelo3d) : null;
+// El alto de cada modelo varía mucho (48 a 129px) pero la escala base es fija:
+// sin esto, unos productos se ven diminutos y otros se recortan contra la escena.
+// Se normaliza contra el alto de la tarima estándar (57) para que todos ocupen
+// un espacio visual parejo.
+const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
 ---
 
-<article class="tarjeta-img">
-  <div class="tarjeta-img__media">
-    <Image
-      src={imagen}
-      alt={alt}
-      widths={[320, 480, 640, 960]}
-      sizes="(min-width: 960px) 23vw, (min-width: 640px) 45vw, 90vw"
-      quality={82}
-      loading="lazy"
-      class="tarjeta-img__imagen"
-    />
-  </div>
-  <div class="tarjeta-img__contenido">
-    <h3 class="tarjeta-img__titulo">{titulo}</h3>
-    <p class="tarjeta-img__cuerpo"><slot /></p>
-    <a class="tarjeta-img__cta" href="#cotizacion">Cotizar Ahora</a>
-  </div>
-</article>
+<div class="tarjeta-img__perspectiva">
+  <article class="tarjeta-img">
+    <div class="tarjeta-img__media">
+      {
+        modelo ? (
+          <div class="tarjeta-img__escena3d" aria-hidden="true">
+            <div class="tarjeta-img__prot" style={`width:300px;height:${modelo.alto}px;--escala-modelo:${escalaModelo}`}>
+              {modelo.cubos.map((c) => (
+                <div
+                  class="tarjeta-img__cubo"
+                  style={`left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;transform:translateZ(${c.z}px)`}
+                >
+                  {c.faces.map((f) => (
+                    <div
+                      class="tarjeta-img__cara"
+                      style={`left:${f.l}px;top:${f.t}px;width:${f.w}px;height:${f.h}px;background:${f.bg};transform:${f.tr}`}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          imagen &&
+          alt && (
+            <Image
+              src={imagen}
+              alt={alt}
+              widths={[320, 480, 640, 960]}
+              sizes="(min-width: 960px) 23vw, (min-width: 640px) 45vw, 90vw"
+              quality={82}
+              loading="lazy"
+              class="tarjeta-img__imagen"
+            />
+          )
+        )
+      }
+    </div>
+    <div class="tarjeta-img__contenido">
+      {categoria && <span class="tarjeta-img__categoria">{categoria}</span>}
+      <h3 class="tarjeta-img__titulo">{titulo}</h3>
+      <p class="tarjeta-img__cuerpo"><slot /></p>
+      {
+        bullets && bullets.length > 0 && (
+          <ul class="tarjeta-img__bullets">
+            {bullets.map((b) => (
+              <li>
+                <Icono nombre="check" class="tarjeta-img__check" />
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <a class="tarjeta-img__cta" href="#cotizacion">Cotizar Ahora</a>
+    </div>
+  </article>
+</div>
 
 <style>
+  .tarjeta-img__perspectiva {
+    height: 100%;
+    perspective: 1000px;
+  }
+
   .tarjeta-img {
     display: flex;
     flex-direction: column;
@@ -40,6 +96,7 @@ const { titulo, imagen, alt } = Astro.props;
     border-radius: var(--radio-md);
     overflow: hidden;
     box-shadow: 0 18px 42px -34px rgba(0, 0, 0, 0.8);
+    transform: translate3d(0, 0, 0);
     transition:
       transform var(--dur-base) var(--ease-estandar),
       box-shadow var(--dur-base) var(--ease-estandar),
@@ -77,11 +134,70 @@ const { titulo, imagen, alt } = Astro.props;
     transform: scale(1.035);
   }
 
+  .tarjeta-img__escena3d {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    perspective: 1100px;
+    background:
+      radial-gradient(70% 70% at 50% 100%, rgba(255, 171, 0, 0.1), rgba(0, 0, 0, 0) 70%),
+      #000000;
+  }
+
+  .tarjeta-img__prot {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation: tarjeta-img-giro 7s ease-in-out infinite alternate;
+  }
+
+  .tarjeta-img__prot * {
+    transform-style: preserve-3d;
+  }
+
+  .tarjeta-img:hover .tarjeta-img__prot {
+    animation-play-state: paused;
+    transform: rotateX(-18deg) rotateY(-8deg) scale(calc(0.88 * var(--escala-modelo, 1)));
+  }
+
+  .tarjeta-img__cubo {
+    position: absolute;
+    transform-style: preserve-3d;
+  }
+
+  .tarjeta-img__cara {
+    position: absolute;
+    box-shadow: inset 0 0 0 1px rgba(60, 40, 15, 0.18);
+  }
+
+  @keyframes tarjeta-img-giro {
+    from {
+      transform: rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+    }
+    to {
+      transform: rotateX(-27deg) rotateY(-24deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+    }
+  }
+
   .tarjeta-img__contenido {
     display: flex;
     flex: 1;
     flex-direction: column;
     padding: var(--space-4);
+  }
+
+  .tarjeta-img__categoria {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--amarillo-suave);
+    font-weight: var(--peso-bold);
+    font-size: var(--tamano-micro);
+    letter-spacing: 0.03em;
   }
 
   .tarjeta-img__titulo {
@@ -91,10 +207,32 @@ const { titulo, imagen, alt } = Astro.props;
 
   .tarjeta-img__cuerpo {
     margin-top: var(--space-2);
-    margin-bottom: var(--space-4);
     color: rgba(255, 255, 255, 0.64);
     font-size: var(--tamano-pequeno);
     max-width: 36ch;
+  }
+
+  .tarjeta-img__bullets {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .tarjeta-img__bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: var(--tamano-micro);
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  :global(.tarjeta-img__check) {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.1rem;
+    color: var(--amarillo-suave);
   }
 
   .tarjeta-img__cta {
@@ -138,5 +276,39 @@ const { titulo, imagen, alt } = Astro.props;
     .tarjeta-img:hover .tarjeta-img__imagen {
       transform: none;
     }
+
+    .tarjeta-img__prot {
+      animation: none;
+      transition: none;
+    }
+
+    .tarjeta-img:hover .tarjeta-img__prot {
+      transform: rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+    }
   }
 </style>
+
+<script>
+  const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reducirMovimiento) {
+    const LIMITE = 7;
+
+    document.querySelectorAll<HTMLElement>('.tarjeta-img__perspectiva').forEach((envoltura) => {
+      const tarjeta = envoltura.querySelector<HTMLElement>('.tarjeta-img');
+      if (!tarjeta) return;
+
+      envoltura.addEventListener('pointermove', (evento) => {
+        if (evento.pointerType === 'touch') return;
+        const rect = envoltura.getBoundingClientRect();
+        const x = (evento.clientX - rect.left) / rect.width - 0.5;
+        const y = (evento.clientY - rect.top) / rect.height - 0.5;
+        tarjeta.style.transform = `translateY(-5px) rotateX(${(-y * LIMITE).toFixed(2)}deg) rotateY(${(x * LIMITE).toFixed(2)}deg)`;
+      });
+
+      envoltura.addEventListener('pointerleave', () => {
+        tarjeta.style.transform = '';
+      });
+    });
+  }
+</script>
