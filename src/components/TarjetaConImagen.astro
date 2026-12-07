@@ -125,7 +125,7 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
   .tarjeta-img__imagen {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     transition: transform var(--dur-lenta) var(--ease-estandar);
   }
@@ -137,7 +137,7 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
   .tarjeta-img__escena3d {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -195,7 +195,7 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: var(--space-4);
+    padding: var(--space-3);
   }
 
   .tarjeta-img__categoria {
@@ -221,9 +221,9 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
 
   .tarjeta-img__bullets {
     display: grid;
-    gap: 0.45rem;
-    margin-top: var(--space-3);
-    margin-bottom: var(--space-4);
+    gap: 0.4rem;
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-3);
   }
 
   .tarjeta-img__bullets li {
@@ -277,11 +277,11 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
     }
 
     .tarjeta-img__contenido {
-      padding: var(--space-3);
+      padding: var(--space-2);
     }
 
     .tarjeta-img__bullets {
-      margin-bottom: var(--space-3);
+      margin-bottom: var(--space-2);
     }
   }
 

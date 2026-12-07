@@ -127,7 +127,7 @@ textarea {
 }
 
 .seccion {
-  padding-block: clamp(4.75rem, 8vw, 7rem);
+  padding-block: clamp(3rem, 5.5vw, 4.5rem);
 }
 
 section[id] {
@@ -136,7 +136,7 @@ section[id] {
 
 .seccion-cabecera {
   max-width: 44rem;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
 }
 
 .seccion-cabecera--ancha {

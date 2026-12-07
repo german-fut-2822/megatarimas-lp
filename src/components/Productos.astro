@@ -109,6 +109,21 @@ const productos = [
         <Icono nombre="flecha" />
       </button>
     </div>
+
+    <div class="productos__dots" data-dots role="tablist" aria-label="Ir a un producto">
+      {
+        productos.map((p, i) => (
+          <button
+            type="button"
+            class="productos__dot"
+            data-indice={i}
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-label={`Ver ${p.titulo}`}
+          />
+        ))
+      }
+    </div>
   </div>
 </section>
 
@@ -197,8 +212,10 @@ const productos = [
       gap: var(--space-3);
     }
 
+    /* Se deja asomar el borde de la siguiente tarjeta (~90%, no 100%) para
+       que el usuario note que hay más productos sin tener que arrastrar a ciegas. */
     .productos__item {
-      flex-basis: 100%;
+      flex-basis: 90%;
     }
   }
 
@@ -206,6 +223,30 @@ const productos = [
     .productos__item {
       flex: 0 0 calc((100% - var(--space-4)) / 2);
     }
+  }
+
+  .productos__dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--space-2);
+  }
+
+  .productos__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--borde-sobre-oscuro-fuerte);
+    transition:
+      background var(--dur-rapida) var(--ease-estandar),
+      width var(--dur-rapida) var(--ease-estandar);
+  }
+
+  .productos__dot[aria-selected='true'] {
+    width: 1.5rem;
+    border-radius: var(--radio-pill);
+    background: var(--amarillo);
   }
 
   @media (min-width: 960px) {
@@ -216,6 +257,10 @@ const productos = [
     .productos__flecha {
       display: flex;
     }
+
+    .productos__dots {
+      display: none;
+    }
   }
 </style>
 
@@ -225,6 +270,10 @@ const productos = [
   document.querySelectorAll<HTMLElement>('[data-carrusel]').forEach((carrusel) => {
     const seccion = carrusel.closest('.productos');
     const flechas = seccion?.querySelectorAll<HTMLButtonElement>('.productos__flecha') ?? [];
+    const puntos = seccion?.querySelectorAll<HTMLButtonElement>('.productos__dot') ?? [];
+    // Solo cuenta las tarjetas reales (la copia del loop vive dentro de un
+    // div display:contents, un nivel más abajo, así que no entra en :scope >).
+    const totalReal = carrusel.querySelectorAll(':scope > .productos__item').length;
 
     // Mientras una tarjeta se está animando, un segundo clic no debe lanzar
     // otro avance encima.
@@ -250,12 +299,27 @@ const productos = [
       return tarjeta.getBoundingClientRect().width + parseFloat(getComputedStyle(carrusel).gap || '0');
     }
 
+    // Índice (0 a totalReal-1) de la tarjeta real más cercana al borde
+    // visible, para resaltar el punto correspondiente.
+    function indiceActual() {
+      const p = paso();
+      if (!p || !totalReal) return 0;
+      return ((Math.round(carrusel.scrollLeft / p) % totalReal) + totalReal) % totalReal;
+    }
+
+    function actualizarPuntos() {
+      if (!puntos.length) return;
+      const activo = indiceActual();
+      puntos.forEach((boton, i) => boton.setAttribute('aria-selected', String(i === activo)));
+    }
+
     // Tras un salto manual (flecha) o un arrastre, asienta al borde de
     // tarjeta más cercano.
     function alinearATarjeta() {
       normalizarBucle();
       const p = paso();
       if (p > 0) carrusel.scrollLeft = Math.round(carrusel.scrollLeft / p) * p;
+      actualizarPuntos();
     }
 
     // Ajuste tras un arrastre manual (el avance programático ya asienta al
@@ -267,13 +331,11 @@ const productos = [
     const DURACION = 380; // ms: fija y rápida, sin depender del smooth-scroll nativo (su duración varía por navegador/distancia)
     const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
-    // Avanza una tarjeta a la vez (no una "página" de 2): así el giro
-    // siempre entra y sale completo dentro de la pista, sin dejar nunca una
-    // tarjeta a medias.
-    function avanzar(dir: number) {
-      if (animando) return;
-      const distancia = paso() * dir;
-      if (!distancia) return;
+    // Recorre una distancia arbitraria en tarjetas (no solo ±1): la usan
+    // tanto las flechas como los puntos, para que un punto lejano también
+    // anime en vez de saltar de golpe.
+    function desplazar(distancia: number) {
+      if (animando || !distancia) return;
       animando = true;
       const inicio = carrusel.scrollLeft;
       const t0 = performance.now();
@@ -290,10 +352,35 @@ const productos = [
       requestAnimationFrame(cuadro);
     }
 
+    // Avanza una tarjeta a la vez (no una "página" de 2): así el giro
+    // siempre entra y sale completo dentro de la pista, sin dejar nunca una
+    // tarjeta a medias.
+    function avanzar(dir: number) {
+      desplazar(paso() * dir);
+    }
+
+    // Va directo a la tarjeta de un punto, por el camino más corto (puede
+    // ser hacia atrás) en vez de siempre avanzar hacia adelante.
+    function irA(indiceObjetivo: number) {
+      if (!totalReal) return;
+      let diferencia = indiceObjetivo - indiceActual();
+      diferencia = ((diferencia % totalReal) + totalReal) % totalReal;
+      if (diferencia > totalReal / 2) diferencia -= totalReal;
+      desplazar(diferencia * paso());
+    }
+
     flechas.forEach((boton) => {
       boton.addEventListener('click', () => {
         pausar();
         avanzar(Number(boton.dataset.dir));
+        programarReanudar();
+      });
+    });
+
+    puntos.forEach((boton) => {
+      boton.addEventListener('click', () => {
+        pausar();
+        irA(Number(boton.dataset.indice));
         programarReanudar();
       });
     });
