@@ -9,8 +9,7 @@ import Icono from './Icono.astro';
 interface Paso {
   numero: string;
   titulo: string;
-  cuerpo?: string;
-  opciones?: { etiqueta: string; texto: string }[];
+  cuerpo: string;
   imagen: ImageMetadata;
   alt: string;
 }
@@ -19,24 +18,21 @@ const pasos: Paso[] = [
   {
     numero: '1',
     titulo: 'Envíanos tu requerimiento',
-    opciones: [
-      { etiqueta: 'Opción 1', texto: 'Envíanos medidas, capacidad de carga, volumen mensual y destino.' },
-      { etiqueta: 'Opción 2', texto: '¿Tienes tu plano? Lo fabricamos exacto.' },
-    ],
+    cuerpo: 'Compártenos medidas, capacidad de carga, volumen mensual y destino, o mándanos tu plano y lo fabricamos exacto.',
     imagen: imgRequerimiento,
     alt: 'Trabajador tomando las medidas de una tarima con una cinta métrica',
   },
   {
     numero: '2',
     titulo: 'Recibe diseño y precio',
-    cuerpo: 'Un asesor te propone la tarima adecuada y su cotización.',
+    cuerpo: 'Un asesor te propone la tarima adecuada y su cotización el mismo día.',
     imagen: imgDiseno,
     alt: 'Operarios trabajando en la sierra para definir el corte y diseño de la tarima',
   },
   {
     numero: '3',
     titulo: 'Producimos y entregamos',
-    cuerpo: 'Fabricamos y llevamos tu pedido con flota propia.',
+    cuerpo: 'Fabricamos y llevamos tu pedido con flota propia hasta tu planta.',
     imagen: imgEntrega,
     alt: 'Torres de tarimas terminadas y listas para entrega en la nave de producción',
   },
@@ -46,7 +42,7 @@ const pasos: Paso[] = [
 <section id="proceso" class="seccion proceso">
   <div class="contenedor">
     <div class="seccion-cabecera seccion-cabecera--ancha rv" style="margin-inline:auto; text-align:center;">
-      <h2 class="titulo-seccion" style="max-width:none; color:var(--blanco)">Cotiza tarimas o embalajes en 3 pasos</h2>
+      <h2 class="titulo-seccion" style="max-width:none; color:var(--blanco)">Recibe tu cotización hoy mismo.</h2>
     </div>
 
     <ol class="proceso__linea">
@@ -67,16 +63,7 @@ const pasos: Paso[] = [
               </span>
             </div>
             <h3>{p.titulo}</h3>
-            {p.cuerpo && <p>{p.cuerpo}</p>}
-            {p.opciones && (
-              <ul class="proceso__opciones">
-                {p.opciones.map((o) => (
-                  <li>
-                    <strong>{o.etiqueta}:</strong> {o.texto}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <p>{p.cuerpo}</p>
           </li>
         ))
       }
@@ -163,21 +150,6 @@ const pasos: Paso[] = [
     margin-top: 0.5rem;
     color: rgba(255, 255, 255, 0.7);
     max-width: 32ch;
-  }
-
-  .proceso__opciones {
-    margin-top: 0.5rem;
-    display: grid;
-    gap: 0.35rem;
-    max-width: 32ch;
-  }
-
-  .proceso__opciones li {
-    color: rgba(255, 255, 255, 0.7);
-  }
-
-  .proceso__opciones strong {
-    color: var(--blanco);
   }
 
   .proceso__cta {

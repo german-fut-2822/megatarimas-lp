@@ -82,7 +82,7 @@ const navegacion = [
     isolation: isolate;
     background: var(--carbon);
     color: var(--blanco);
-    padding-block: var(--space-7) var(--space-4);
+    padding-block: var(--space-5) var(--space-3);
     overflow: hidden;
   }
 
@@ -98,25 +98,26 @@ const navegacion = [
 
   .footer__grid {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-4);
   }
 
   .footer__logo {
-    height: 2.4rem;
+    height: 2.1rem;
     width: auto;
     border-radius: var(--radio-sm);
   }
 
   .footer__descripcion {
-    margin-top: var(--space-3);
+    margin-top: var(--space-2);
     color: rgba(255, 255, 255, 0.72);
     max-width: 34ch;
+    font-size: var(--tamano-micro);
   }
 
   .footer__titulo {
-    font-size: 1rem;
+    font-size: var(--tamano-micro);
     color: var(--amarillo);
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-2);
   }
 
   .footer__nav {
@@ -127,6 +128,7 @@ const navegacion = [
   .footer__nav a {
     text-decoration: none;
     color: rgba(255, 255, 255, 0.84);
+    font-size: var(--tamano-micro);
     transition: color var(--dur-rapida) var(--ease-estandar);
   }
 
@@ -140,6 +142,7 @@ const navegacion = [
     gap: 0.65rem;
     margin-top: 0.6rem;
     color: rgba(255, 255, 255, 0.84);
+    font-size: var(--tamano-micro);
   }
 
   .footer__item a {
@@ -160,12 +163,12 @@ const navegacion = [
   }
 
   .footer__item--privacidad {
-    margin-top: var(--space-3);
+    margin-top: var(--space-2);
   }
 
   .footer__legal {
-    margin-top: var(--space-6);
-    padding-top: var(--space-3);
+    margin-top: var(--space-4);
+    padding-top: var(--space-2);
     border-top: 1px solid var(--borde-claro-sobre-oscuro);
     font-size: var(--tamano-micro);
     color: rgba(255, 255, 255, 0.58);
