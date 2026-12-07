@@ -213,17 +213,18 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
   }
 
   .tarjeta-img__cuerpo {
-    margin-top: var(--space-2);
+    margin-top: 0.4rem;
     color: rgba(255, 255, 255, 0.64);
     font-size: var(--tamano-pequeno);
+    line-height: 1.4;
     max-width: 36ch;
   }
 
   .tarjeta-img__bullets {
     display: grid;
-    gap: 0.4rem;
-    margin-top: var(--space-2);
-    margin-bottom: var(--space-3);
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
   }
 
   .tarjeta-img__bullets li {
@@ -231,6 +232,7 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
     align-items: flex-start;
     gap: 0.5rem;
     font-size: var(--tamano-micro);
+    line-height: 1.3;
     color: rgba(255, 255, 255, 0.72);
   }
 
@@ -247,9 +249,9 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
     align-items: center;
     justify-content: center;
     align-self: flex-start;
-    min-height: 42px;
+    min-height: 38px;
     margin-top: auto;
-    padding: 0.7rem 1.1rem;
+    padding: 0.55rem 1rem;
     background: transparent;
     border: 1.5px solid var(--borde-sobre-oscuro-fuerte);
     color: var(--blanco);
@@ -273,15 +275,15 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
   @media (max-width: 639px) {
     .tarjeta-img__escena3d,
     .tarjeta-img__imagen {
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
     }
 
     .tarjeta-img__contenido {
-      padding: var(--space-2);
+      padding: 0.9rem;
     }
 
     .tarjeta-img__bullets {
-      margin-bottom: var(--space-2);
+      margin-bottom: 0.5rem;
     }
   }
 
