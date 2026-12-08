@@ -275,4 +275,24 @@ const opciones = [
   const formulario = document.getElementById('formulario-cotizacion');
   // Sin backend todavía: solo se evita la navegación por defecto del navegador.
   formulario?.addEventListener('submit', (evento) => evento.preventDefault());
+
+  // Cualquier CTA del sitio con href="#cotizacion" puede traer
+  // data-mensaje-formulario para precargar este campo con un mensaje
+  // acorde a la sección o producto de donde vino el clic. Si la persona ya
+  // escribió algo a mano, no se lo pisamos.
+  const mensaje = document.getElementById('mensaje');
+  if (mensaje instanceof HTMLTextAreaElement) {
+    mensaje.addEventListener('input', () => {
+      mensaje.dataset.autollenado = 'false';
+    });
+
+    document.addEventListener('click', (evento) => {
+      const objetivo = (evento.target as HTMLElement)?.closest<HTMLElement>('[data-mensaje-formulario]');
+      if (!objetivo) return;
+      if (mensaje.value && mensaje.dataset.autollenado !== 'true') return;
+
+      mensaje.value = objetivo.dataset.mensajeFormulario ?? '';
+      mensaje.dataset.autollenado = 'true';
+    });
+  }
 </script>

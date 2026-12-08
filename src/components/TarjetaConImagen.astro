@@ -14,6 +14,7 @@ interface Props {
 }
 
 const { titulo, categoria, imagen, alt, bullets, modelo3d } = Astro.props;
+const mensajeFormulario = `Hola, Mega Tarimas. Me interesa cotizar: ${titulo}. ¿Me pueden ayudar con precio y tiempo de entrega?`;
 const modelo = modelo3d ? generarModelo3D(modelo3d) : null;
 // El alto de cada modelo varía mucho (48 a 129px) pero la escala base es fija:
 // sin esto, unos productos se ven diminutos y otros se recortan contra la escena.
@@ -76,7 +77,9 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
           </ul>
         )
       }
-      <a class="tarjeta-img__cta" href="#cotizacion">Cotizar Ahora</a>
+      <a class="tarjeta-img__cta" href="#cotizacion" data-mensaje-formulario={mensajeFormulario}>
+        Cotizar Ahora
+      </a>
     </div>
   </article>
 </div>

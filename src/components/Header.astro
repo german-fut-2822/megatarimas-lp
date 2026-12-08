@@ -19,6 +19,9 @@ const enlacesMovil = [
   { href: '#cotizacion', texto: 'Formulario de cotización' },
   { href: '#faq', texto: 'Preguntas frecuentes' },
 ];
+
+const mensajePredeterminado =
+  'Hola, Mega Tarimas. Me gustaría cotizar tarimas para mi empresa. ¿Me pueden ayudar con precio y tiempo de entrega?';
 ---
 
 <header class="header">
@@ -43,7 +46,13 @@ const enlacesMovil = [
       <a class="header__telefono" href="tel:+528183316330" aria-label="Llamar al 81 8331 6330">
         <Icono nombre="telefono" />
       </a>
-      <a class="boton boton--amarillo boton--compacto" href="#cotizacion">Cotizar Ahora</a>
+      <a
+        class="boton boton--amarillo boton--compacto"
+        href="#cotizacion"
+        data-mensaje-formulario={mensajePredeterminado}
+      >
+        Cotizar Ahora
+      </a>
       <button
         class="header__toggle"
         type="button"
@@ -72,7 +81,13 @@ const enlacesMovil = [
         }
       </ul>
     </nav>
-    <a class="boton boton--amarillo menu-movil__cta" href="#cotizacion">Cotizar Ahora</a>
+    <a
+      class="boton boton--amarillo menu-movil__cta"
+      href="#cotizacion"
+      data-mensaje-formulario={mensajePredeterminado}
+    >
+      Cotizar Ahora
+    </a>
   </div>
 </header>
 

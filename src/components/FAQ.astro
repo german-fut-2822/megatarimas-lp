@@ -4,6 +4,10 @@ import fondoFaq from '../assets/images/real/faq-planta.jpg';
 import Icono from './Icono.astro';
 import WoodGrain from './WoodGrain.astro';
 
+const mensajeUrgente =
+  'Hola, Mega Tarimas. Tengo un pedido urgente y quisiera confirmar disponibilidad y tiempo de entrega.';
+const enlaceWhatsAppUrgente = `https://wa.me/528183013487?text=${encodeURIComponent(mensajeUrgente)}`;
+
 const preguntas = [
   {
     q: '¿Sus tarimas tienen tratamiento térmico?',
@@ -15,7 +19,7 @@ const preguntas = [
   },
   {
     q: '¿Atienden pedidos urgentes?',
-    a: 'Sí. Tenemos stock permanente y materia prima en almacén. <a href="https://wa.me/528183013487" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a> y te confirmamos disponibilidad al momento.',
+    a: `Sí. Tenemos stock permanente y materia prima en almacén. <a href="${enlaceWhatsAppUrgente}" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a> y te confirmamos disponibilidad al momento.`,
   },
   {
     q: '¿En cuánto tiempo me entregan?',

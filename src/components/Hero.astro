@@ -10,6 +10,10 @@ const puntos = [
   'Listas para exportación',
   'Madera brasileña, chilena, americana y nacional',
 ];
+
+const mensajeWhatsApp =
+  'Hola, Mega Tarimas. Me gustaría cotizar tarimas para mi empresa. ¿Me pueden ayudar con precio y tiempo de entrega?';
+const enlaceWhatsApp = `https://wa.me/528183013487?text=${encodeURIComponent(mensajeWhatsApp)}`;
 ---
 
 <section id="inicio" class="hero">
@@ -64,7 +68,7 @@ const puntos = [
 
       <a
         class="boton boton--amarillo hero__cta"
-        href="https://wa.me/528183013487"
+        href={enlaceWhatsApp}
         target="_blank"
         rel="noopener noreferrer"
       >
