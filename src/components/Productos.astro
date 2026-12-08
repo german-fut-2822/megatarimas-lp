@@ -73,7 +73,7 @@ const productos = [
     </div>
 
     <div class="productos__carrusel">
-      <button type="button" class="productos__flecha productos__flecha--prev" data-dir="-1" aria-label="Producto anterior">
+      <button type="button" class="productos__flecha productos__flecha--prev" aria-label="Producto anterior">
         <Icono nombre="flecha" />
       </button>
 
@@ -88,24 +88,10 @@ const productos = [
               </div>
             ))
           }
-          {/* Copia idéntica para que el loop del carrusel no tenga que "saltar" al inicio: oculta de lectores de pantalla y del tabulado.
-              El wrapper display:contents saca este <div> del árbol de cajas, así que .productos__item debe ser una clase (no un
-              selector "> *") para que el ancho de las tarjetas duplicadas quede igual al de las reales. */}
-          <div style="display:contents" aria-hidden="true" inert>
-            {
-              productos.map((p) => (
-                <div class="productos__item">
-                  <TarjetaConImagen titulo={p.titulo} categoria={p.categoria} bullets={p.bullets} modelo3d={p.modelo3d}>
-                    {p.cuerpo}
-                  </TarjetaConImagen>
-                </div>
-              ))
-            }
-          </div>
         </div>
       </div>
 
-      <button type="button" class="productos__flecha productos__flecha--next" data-dir="1" aria-label="Siguiente producto">
+      <button type="button" class="productos__flecha productos__flecha--next" aria-label="Siguiente producto">
         <Icono nombre="flecha" />
       </button>
     </div>
@@ -124,6 +110,14 @@ const productos = [
         ))
       }
     </div>
+
+    {/* Visible solo en escritorio (las flechas no muestran avance ni total): dice qué tarjeta
+        se ve y cuántas hay en total, para que quede claro que el carrusel tiene un límite. */}
+    <p class="productos__contador" aria-hidden="true">
+      <span data-contador-actual>01</span>
+      <span class="productos__contador-separador">/</span>
+      <span>{String(productos.length).padStart(2, '0')}</span>
+    </p>
   </div>
 </section>
 
@@ -250,6 +244,24 @@ const productos = [
     background: var(--amarillo);
   }
 
+  .productos__contador {
+    display: none;
+    margin-top: var(--space-2);
+    text-align: center;
+    font-size: var(--tamano-micro);
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 0.02em;
+  }
+
+  .productos__contador [data-contador-actual] {
+    color: var(--amarillo);
+  }
+
+  .productos__contador-separador {
+    margin-inline: 0.4em;
+  }
+
   @media (min-width: 960px) {
     .productos__carrusel {
       grid-template-columns: auto 1fr auto;
@@ -262,6 +274,10 @@ const productos = [
     .productos__dots {
       display: none;
     }
+
+    .productos__contador {
+      display: block;
+    }
   }
 </style>
 
@@ -270,25 +286,15 @@ const productos = [
 
   document.querySelectorAll<HTMLElement>('[data-carrusel]').forEach((carrusel) => {
     const seccion = carrusel.closest('.productos');
-    const flechas = seccion?.querySelectorAll<HTMLButtonElement>('.productos__flecha') ?? [];
+    const flechaPrev = seccion?.querySelector<HTMLButtonElement>('.productos__flecha--prev') ?? null;
+    const flechaNext = seccion?.querySelector<HTMLButtonElement>('.productos__flecha--next') ?? null;
     const puntos = seccion?.querySelectorAll<HTMLButtonElement>('.productos__dot') ?? [];
-    // Solo cuenta las tarjetas reales (la copia del loop vive dentro de un
-    // div display:contents, un nivel más abajo, así que no entra en :scope >).
+    const contadorActual = seccion?.querySelector<HTMLElement>('[data-contador-actual]') ?? null;
     const totalReal = carrusel.querySelectorAll(':scope > .productos__item').length;
 
     // Mientras una tarjeta se está animando, un segundo clic no debe lanzar
     // otro avance encima.
     let animando = false;
-
-    // El track tiene el set real + una copia idéntica: si ya cruzamos el
-    // ancho de un set lo restamos de golpe sin animar, y como el contenido se
-    // repite, el ajuste es invisible y el carrusel nunca "regresa" al inicio.
-    function normalizarBucle() {
-      const ancho = carrusel.scrollWidth / 2;
-      if (ancho <= 0) return;
-      if (carrusel.scrollLeft >= ancho) carrusel.scrollLeft -= ancho;
-      else if (carrusel.scrollLeft < 0) carrusel.scrollLeft += ancho;
-    }
 
     // El ancho real de una tarjeta es fraccionario (ej. 389.28px): usar
     // carrusel.clientWidth (truncado a entero) como distancia de avance
@@ -300,27 +306,38 @@ const productos = [
       return tarjeta.getBoundingClientRect().width + parseFloat(getComputedStyle(carrusel).gap || '0');
     }
 
-    // Índice (0 a totalReal-1) de la tarjeta real más cercana al borde
-    // visible, para resaltar el punto correspondiente.
+    // No hay loop ni set duplicado: esto ya es el límite real de scroll, no una
+    // suposición calculada a partir del ancho de tarjeta.
+    function scrollMaximo() {
+      return Math.max(carrusel.scrollWidth - carrusel.clientWidth, 0);
+    }
+
+    // Índice de la tarjeta líder (la que entra primero por el borde) más cercana
+    // al scroll actual. En pantallas donde caben 2+ tarjetas, al llegar al final
+    // real varias quedan visibles juntas: la que importa para puntos/contador es
+    // la última que de verdad se alcanza a ver, no solo la que va "a la cabeza".
     function indiceActual() {
       const p = paso();
       if (!p || !totalReal) return 0;
-      return ((Math.round(carrusel.scrollLeft / p) % totalReal) + totalReal) % totalReal;
+      const max = scrollMaximo();
+      const lider = Math.min(Math.max(Math.round(carrusel.scrollLeft / p), 0), Math.round(max / p));
+      if (carrusel.scrollLeft < max - 1) return lider;
+      const visibles = Math.max(Math.round(carrusel.clientWidth / p), 1);
+      return Math.min(totalReal - 1, lider + visibles - 1);
     }
 
-    function actualizarPuntos() {
-      if (!puntos.length) return;
+    function actualizarIndicadores() {
       const activo = indiceActual();
-      puntos.forEach((boton, i) => boton.setAttribute('aria-selected', String(i === activo)));
+      if (puntos.length) puntos.forEach((boton, i) => boton.setAttribute('aria-selected', String(i === activo)));
+      if (contadorActual) contadorActual.textContent = String(activo + 1).padStart(2, '0');
     }
 
     // Tras un salto manual (flecha) o un arrastre, asienta al borde de
-    // tarjeta más cercano.
+    // tarjeta más cercano, sin pasarse del principio o el final reales.
     function alinearATarjeta() {
-      normalizarBucle();
       const p = paso();
-      if (p > 0) carrusel.scrollLeft = Math.round(carrusel.scrollLeft / p) * p;
-      actualizarPuntos();
+      if (p > 0) carrusel.scrollLeft = Math.min(Math.max(Math.round(carrusel.scrollLeft / p) * p, 0), scrollMaximo());
+      actualizarIndicadores();
     }
 
     // Ajuste tras un arrastre manual (el avance programático ya asienta al
@@ -330,21 +347,29 @@ const productos = [
     });
 
     const DURACION = 380; // ms: fija y rápida, sin depender del smooth-scroll nativo (su duración varía por navegador/distancia)
+    // El regreso del final al inicio (o viceversa) cruza todo el catálogo: se
+    // alarga a propósito para que se vea como un recorrido real hacia atrás y
+    // no como un salto, que es justo lo que delataría un loop con truco.
+    const DURACION_REINICIO = 900;
     const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
     // Recorre una distancia arbitraria en tarjetas (no solo ±1): la usan
     // tanto las flechas como los puntos, para que un punto lejano también
-    // anime en vez de saltar de golpe.
-    function desplazar(distancia: number) {
+    // anime en vez de saltar de golpe. Si la distancia se sale de rango, se
+    // recorta (solo puede pasar por el redondeo de alinearATarjeta, ya que
+    // avanzar() y irA() resuelven el reinicio antes de llegar aquí).
+    function desplazar(distancia: number, duracion = DURACION) {
+      const inicio = carrusel.scrollLeft;
+      const destino = Math.min(Math.max(inicio + distancia, 0), scrollMaximo());
+      distancia = destino - inicio;
       if (animando || !distancia) return;
       animando = true;
-      const inicio = carrusel.scrollLeft;
       const t0 = performance.now();
 
       function cuadro(ahora: number) {
-        const p = Math.min((ahora - t0) / DURACION, 1);
-        carrusel.scrollLeft = inicio + distancia * easeOutCubic(p);
-        if (p < 1) requestAnimationFrame(cuadro);
+        const t = Math.min((ahora - t0) / duracion, 1);
+        carrusel.scrollLeft = inicio + distancia * easeOutCubic(t);
+        if (t < 1) requestAnimationFrame(cuadro);
         else {
           alinearATarjeta();
           animando = false;
@@ -355,27 +380,32 @@ const productos = [
 
     // Avanza una tarjeta a la vez (no una "página" de 2): así el giro
     // siempre entra y sale completo dentro de la pista, sin dejar nunca una
-    // tarjeta a medias.
+    // tarjeta a medias. Es un carrusel infinito: al pasar de la última al
+    // volver a la primera (o de la primera hacia atrás a la última) se nota,
+    // porque de verdad recorre todas las tarjetas de regreso en vez de
+    // "saltar" en silencio a una copia idéntica.
     function avanzar(dir: number) {
+      const activo = indiceActual();
+      if (dir > 0 && activo >= totalReal - 1) return irA(0, DURACION_REINICIO);
+      if (dir < 0 && activo <= 0) return irA(totalReal - 1, DURACION_REINICIO);
       desplazar(paso() * dir);
     }
 
-    // Va directo a la tarjeta de un punto, por el camino más corto (puede
-    // ser hacia atrás) en vez de siempre avanzar hacia adelante.
-    function irA(indiceObjetivo: number) {
-      if (!totalReal) return;
-      let diferencia = indiceObjetivo - indiceActual();
-      diferencia = ((diferencia % totalReal) + totalReal) % totalReal;
-      if (diferencia > totalReal / 2) diferencia -= totalReal;
-      desplazar(diferencia * paso());
+    // Va directo a la tarjeta de un punto.
+    function irA(indiceObjetivo: number, duracion = DURACION) {
+      desplazar((indiceObjetivo - indiceActual()) * paso(), duracion);
     }
 
-    flechas.forEach((boton) => {
-      boton.addEventListener('click', () => {
-        pausar();
-        avanzar(Number(boton.dataset.dir));
-        programarReanudar();
-      });
+    flechaPrev?.addEventListener('click', () => {
+      pausar();
+      avanzar(-1);
+      programarReanudar();
+    });
+
+    flechaNext?.addEventListener('click', () => {
+      pausar();
+      avanzar(1);
+      programarReanudar();
     });
 
     puntos.forEach((boton) => {
@@ -386,6 +416,8 @@ const productos = [
       });
     });
 
+    actualizarIndicadores();
+
     if (reducirMovimiento) return;
 
     let temporizador: ReturnType<typeof setInterval> | null = null;
@@ -393,6 +425,8 @@ const productos = [
 
     function iniciar() {
       if (temporizador) return;
+      // avanzar(1) ya resuelve el reinicio (vuelve a la primera tarjeta) cuando
+      // llega a la última, así que el autoplay simplemente no se detiene nunca.
       temporizador = setInterval(() => avanzar(1), 2400);
     }
 
