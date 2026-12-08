@@ -203,14 +203,22 @@ const productos = [
   }
 
   @media (max-width: 639px) {
+    .productos {
+      padding-block: 3rem;
+    }
+
+    .productos__carrusel {
+      margin-top: 1.75rem;
+    }
+
     .productos__grid {
       gap: var(--space-3);
     }
 
-    /* Se deja asomar el borde de la siguiente tarjeta (~90%, no 100%) para
-       que el usuario note que hay más productos sin tener que arrastrar a ciegas. */
+    /* Una tarjeta completa por vista: los puntos ya indican que hay más
+       productos y evitamos que las tarjetas vecinas parezcan recortadas. */
     .productos__item {
-      flex-basis: 90%;
+      flex-basis: 100%;
     }
   }
 

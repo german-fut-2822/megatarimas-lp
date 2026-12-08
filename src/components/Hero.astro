@@ -197,6 +197,52 @@ const enlaceWhatsApp = `https://wa.me/528183013487?text=${encodeURIComponent(men
     }
   }
 
+  @media (max-width: 639px) {
+    .hero__contenido {
+      padding-block: clamp(2.75rem, 8svh, 3.5rem);
+    }
+
+    .hero__parrafo,
+    .hero__lista {
+      margin-top: 1.5rem;
+    }
+
+    .hero__cta {
+      margin-top: 2rem;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    .hero {
+      min-height: auto;
+    }
+
+    .hero__contenido {
+      padding-block: 2rem;
+    }
+
+    .hero__titulo {
+      max-width: 16ch;
+      font-size: clamp(2.15rem, 6vw, 3rem);
+    }
+
+    .hero__parrafo {
+      margin-top: 1.25rem;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+    }
+
+    .hero__lista {
+      margin-top: 1.25rem;
+      gap: 0.45rem var(--space-3);
+    }
+
+    .hero__cta {
+      margin-top: 1.5rem;
+      padding-block: 0.9rem;
+    }
+  }
+
   @keyframes hero-respirar {
     from {
       transform: scale(1.01);

@@ -162,6 +162,38 @@ const pasos: Paso[] = [
     justify-content: center;
   }
 
+  @media (max-width: 819px) {
+    .proceso .seccion-cabecera {
+      margin-bottom: 0;
+    }
+
+    .proceso__linea {
+      margin-top: var(--space-4);
+      gap: var(--space-6);
+    }
+
+    .proceso__media {
+      width: 100%;
+      margin: 0;
+    }
+
+    .proceso__badge {
+      bottom: -1rem;
+      left: -0.5rem;
+      width: 4.25rem;
+      height: 4.25rem;
+      font-size: 2rem;
+    }
+
+    .proceso__paso h3 {
+      margin-top: 2.5rem;
+    }
+
+    .proceso__paso p {
+      max-width: 36ch;
+    }
+  }
+
   @media (min-width: 820px) {
     .proceso__linea {
       grid-template-columns: repeat(3, 1fr);

@@ -208,6 +208,23 @@ const mensajePredeterminado =
     transform: rotate(-90deg);
   }
 
+  @media (max-width: 639px) {
+    .header__barra {
+      min-height: 4.25rem;
+      padding-block: 0.5rem;
+    }
+
+    .header__logo :global(img) {
+      height: 1.85rem;
+    }
+
+    .header__telefono,
+    .header__toggle {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
   .header__toggle[aria-expanded='true'] :global(.icono-menu) {
     opacity: 0;
     transform: rotate(90deg);

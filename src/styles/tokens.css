@@ -31,7 +31,7 @@
   --borde-sobre-oscuro: rgba(255, 255, 255, 0.09);
 
   /* Tipografía */
-  --fuente: 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --fuente: 'Onest', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   --peso-regular: 400;
   --peso-bold: 700;
@@ -83,5 +83,14 @@
     --dur-rapida: 1ms;
     --dur-base: 1ms;
     --dur-lenta: 1ms;
+  }
+}
+
+@media (max-width: 359px) {
+  :root {
+    --tamano-display: clamp(2.15rem, 10.8vw, 2.4rem);
+    --tamano-h2: 1.8rem;
+    --tamano-lead: 1.0625rem;
+    --contenedor-pad: 1rem;
   }
 }

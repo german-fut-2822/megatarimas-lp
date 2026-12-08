@@ -160,8 +160,11 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
     position: absolute;
     left: 50%;
     top: 50%;
+    --escala-escena: 0.82;
+    --escala-escena-hover: 0.88;
     transform-style: preserve-3d;
-    transform: translate(-50%, -50%) rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+    transform: translate(-50%, -50%) rotateX(-24deg) rotateY(-34deg)
+      scale(calc(var(--escala-escena) * var(--escala-modelo, 1)));
     transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
     animation: tarjeta-img-giro 4s ease-in-out infinite alternate;
   }
@@ -172,7 +175,8 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
 
   .tarjeta-img:hover .tarjeta-img__prot {
     animation-play-state: paused;
-    transform: translate(-50%, -50%) rotateX(-18deg) rotateY(-8deg) scale(calc(0.88 * var(--escala-modelo, 1)));
+    transform: translate(-50%, -50%) rotateX(-18deg) rotateY(-8deg)
+      scale(calc(var(--escala-escena-hover) * var(--escala-modelo, 1)));
   }
 
   .tarjeta-img__cubo {
@@ -187,10 +191,12 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
 
   @keyframes tarjeta-img-giro {
     from {
-      transform: translate(-50%, -50%) rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+      transform: translate(-50%, -50%) rotateX(-24deg) rotateY(-34deg)
+        scale(calc(var(--escala-escena) * var(--escala-modelo, 1)));
     }
     to {
-      transform: translate(-50%, -50%) rotateX(-27deg) rotateY(-24deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+      transform: translate(-50%, -50%) rotateX(-27deg) rotateY(-24deg)
+        scale(calc(var(--escala-escena) * var(--escala-modelo, 1)));
     }
   }
 
@@ -275,18 +281,25 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
     color: var(--amarillo);
   }
 
+  @media (max-width: 959px) {
+    .tarjeta-img__prot {
+      --escala-escena: 0.74;
+      --escala-escena-hover: 0.78;
+    }
+  }
+
   @media (max-width: 639px) {
     .tarjeta-img__escena3d,
     .tarjeta-img__imagen {
-      aspect-ratio: 2 / 1;
+      aspect-ratio: 16 / 9;
     }
 
     .tarjeta-img__contenido {
-      padding: 0.75rem;
+      padding: 1rem;
     }
 
     .tarjeta-img__bullets {
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.75rem;
     }
   }
 
@@ -310,7 +323,8 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
     }
 
     .tarjeta-img:hover .tarjeta-img__prot {
-      transform: translate(-50%, -50%) rotateX(-24deg) rotateY(-34deg) scale(calc(0.82 * var(--escala-modelo, 1)));
+      transform: translate(-50%, -50%) rotateX(-24deg) rotateY(-34deg)
+        scale(calc(var(--escala-escena) * var(--escala-modelo, 1)));
     }
   }
 </style>
