@@ -85,12 +85,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         reveals.forEach((el) => el.classList.add('rv--visible'));
       }
     </script>
+    <!-- Chatbot de Conversia: necesita document.body y el id "chatbot-js" para ubicar sus recursos -->
     <script is:inline src="https://conversia.com.mx/assets/js/chatbot.js" id="chatbot-js"></script>
     <script is:inline>
-      CHATKODEX.init({
-        host: window.location.host,
-        key: 'yBEyHmlRmEspP',
-      });
+      (function () {
+        const CONVERSIA_KEY = 'yBEyHmlRmEspP';
+
+        CHATKODEX.init({
+          host: window.location.host,
+          key: CONVERSIA_KEY,
+        });
+      })();
     </script>
   </body>
 </html>
