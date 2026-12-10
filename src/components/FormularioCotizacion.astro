@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import imagen from '../assets/images/real/formulario-cotizacion.jpg';
-import { WHATSAPP_PHONE } from '../consts';
+import Icono from './Icono.astro';
 
 const opciones = [
   'Estándar 48 × 40 in',
@@ -71,7 +71,11 @@ const opciones = [
           </div>
 
           <div class="formulario__campo formulario__campo--ancho">
-            <button type="submit" class="boton boton--amarillo">Solicitar cotización ahora</button>
+            <button type="submit" class="boton boton--amarillo">
+              <Icono nombre="whatsapp" />
+              Enviar por WhatsApp
+            </button>
+            <p class="formulario__nota">Al enviar, se abre WhatsApp con tus datos para continuar ahí la cotización.</p>
           </div>
         </form>
       </div>
@@ -222,6 +226,12 @@ const opciones = [
 
   .formulario button[type='submit'] {
     width: 100%;
+  }
+
+  .formulario__nota {
+    margin-top: 0.4rem;
+    font-size: var(--tamano-micro);
+    color: rgba(255, 255, 255, 0.55);
   }
 
   @media (min-width: 720px) {

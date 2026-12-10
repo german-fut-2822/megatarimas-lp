@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { generarModelo3D, type TipoModelo3D } from '../data/modelos3d';
 import Icono from './Icono.astro';
+import { WHATSAPP_PHONE } from '../consts';
 
 interface Props {
   titulo: string;
@@ -14,7 +15,8 @@ interface Props {
 }
 
 const { titulo, categoria, imagen, alt, bullets, modelo3d } = Astro.props;
-const mensajeFormulario = `Hola, Mega Tarimas. Me interesa cotizar: ${titulo}. ¿Me pueden ayudar con precio y tiempo de entrega?`;
+const mensajeWhatsApp = `Hola, Mega Tarimas. Me interesa cotizar: ${titulo}. ¿Me pueden ayudar con precio y tiempo de entrega?`;
+const enlaceWhatsApp = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(mensajeWhatsApp)}`;
 const modelo = modelo3d ? generarModelo3D(modelo3d) : null;
 // El alto de cada modelo varía mucho (48 a 129px) pero la escala base es fija:
 // sin esto, unos productos se ven diminutos y otros se recortan contra la escena.
@@ -77,8 +79,9 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
           </ul>
         )
       }
-      <a class="tarjeta-img__cta" href="#cotizacion" data-mensaje-formulario={mensajeFormulario}>
-        Cotizar Ahora
+      <a class="tarjeta-img__cta" href={enlaceWhatsApp} target="_blank" rel="noopener noreferrer">
+        <Icono nombre="whatsapp" />
+        Cotizar por WhatsApp
       </a>
     </div>
   </article>
@@ -257,6 +260,7 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
     align-self: flex-start;
     min-height: 38px;
     margin-top: auto;
@@ -273,6 +277,12 @@ const escalaModelo = modelo ? Math.sqrt(57 / modelo.alto) : 1;
       box-shadow var(--dur-rapida) var(--ease-estandar),
       border-color var(--dur-rapida) var(--ease-estandar),
       color var(--dur-rapida) var(--ease-estandar);
+  }
+
+  .tarjeta-img__cta :global(svg) {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
   }
 
   .tarjeta-img__cta:hover {
