@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import imagen from '../assets/images/real/formulario-cotizacion.jpg';
+import { WHATSAPP_PHONE } from '../consts';
 
 const opciones = [
   'Estándar 48 × 40 in',
@@ -25,11 +26,6 @@ const opciones = [
           </p>
         </div>
 
-        <!--
-          TODO: conectar este formulario a un endpoint/servicio de envío cuando el
-          cliente lo proporcione. Por ahora el envío solo se intercepta en el
-          navegador (ver script abajo) y no se transmite a ningún destino.
-        -->
         <form class="formulario rv" id="formulario-cotizacion">
           <div class="formulario__campo">
             <label for="nombre">Nombre</label>
@@ -272,9 +268,33 @@ const opciones = [
 </style>
 
 <script>
+  import { WHATSAPP_PHONE } from '../consts';
+
   const formulario = document.getElementById('formulario-cotizacion');
-  // Sin backend todavía: solo se evita la navegación por defecto del navegador.
-  formulario?.addEventListener('submit', (evento) => evento.preventDefault());
+
+  // Sin backend: el envío arma un mensaje con los campos del formulario y
+  // redirige a WhatsApp en vez de mandarlo a algún servidor.
+  formulario?.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    if (!(formulario instanceof HTMLFormElement)) return;
+
+    const datos = new FormData(formulario);
+    const campo = (nombre: string) => (datos.get(nombre) as string | null)?.trim() || '';
+
+    const lineas = [
+      'Hola, Mega Tarimas. Quiero cotizar:',
+      `Nombre: ${campo('nombre')}`,
+      campo('empresa') && `Empresa: ${campo('empresa')}`,
+      `Teléfono: ${campo('telefono')}`,
+      `Correo: ${campo('correo')}`,
+      `Necesito: ${campo('necesidad')}`,
+      campo('piezas') && `Piezas al mes: ${campo('piezas')}`,
+      campo('ciudad') && `Ciudad de entrega: ${campo('ciudad')}`,
+      campo('mensaje') && `Mensaje: ${campo('mensaje')}`,
+    ].filter(Boolean);
+
+    window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lineas.join('\n'))}`, '_blank', 'noopener');
+  });
 
   // Cualquier CTA del sitio con href="#cotizacion" puede traer
   // data-mensaje-formulario para precargar este campo con un mensaje

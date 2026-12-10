@@ -7,8 +7,9 @@ import imgFondo from '../assets/images/real/asesor-rapido.jpg';
 import Icono from './Icono.astro';
 import WoodGrain from './WoodGrain.astro';
 import { generarModelo3D } from '../data/modelos3d';
+import { WHATSAPP_PHONE } from '../consts';
 
-const telefono = '528183013487';
+const telefono = WHATSAPP_PHONE;
 // La escena reacciona a las respuestas: estándar, de exportación (sellos HT) o a la
 // medida (apilada). Las 3 se renderizan y solo una queda visible, para no depender de
 // recrear la geometría 3D en el cliente.
@@ -633,7 +634,9 @@ const recomendaciones = {
 </style>
 
 <script>
-  const telefono = '528183013487';
+  import { WHATSAPP_PHONE } from '../consts';
+
+  const telefono = WHATSAPP_PHONE;
   const seccion = document.getElementById('asesor');
 
   // Mismo contenido que recomendaciones en el frontmatter: un <script> de Astro

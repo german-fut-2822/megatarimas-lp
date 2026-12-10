@@ -3,10 +3,11 @@ import { Image } from 'astro:assets';
 import fondoFaq from '../assets/images/real/faq-planta.jpg';
 import Icono from './Icono.astro';
 import WoodGrain from './WoodGrain.astro';
+import { WHATSAPP_PHONE } from '../consts';
 
 const mensajeUrgente =
   'Hola, Mega Tarimas. Tengo un pedido urgente y quisiera confirmar disponibilidad y tiempo de entrega.';
-const enlaceWhatsAppUrgente = `https://wa.me/528183013487?text=${encodeURIComponent(mensajeUrgente)}`;
+const enlaceWhatsAppUrgente = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(mensajeUrgente)}`;
 
 const preguntas = [
   {

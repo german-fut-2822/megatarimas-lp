@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import heroImg from '../assets/images/real/hero.jpg';
 import Icono from './Icono.astro';
 import WoodGrain from './WoodGrain.astro';
+import { WHATSAPP_PHONE } from '../consts';
 
 const puntos = [
   'Venta de tarimas por mayoreo',
@@ -13,7 +14,7 @@ const puntos = [
 
 const mensajeWhatsApp =
   'Hola, Mega Tarimas. Me gustaría cotizar tarimas para mi empresa. ¿Me pueden ayudar con precio y tiempo de entrega?';
-const enlaceWhatsApp = `https://wa.me/528183013487?text=${encodeURIComponent(mensajeWhatsApp)}`;
+const enlaceWhatsApp = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(mensajeWhatsApp)}`;
 ---
 
 <section id="inicio" class="hero">

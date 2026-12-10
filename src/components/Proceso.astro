@@ -5,6 +5,7 @@ import imgRequerimiento from '../assets/images/real/proceso-requerimiento.jpg';
 import imgDiseno from '../assets/images/real/proceso-diseno.jpg';
 import imgEntrega from '../assets/images/real/proceso-entrega.jpg';
 import Icono from './Icono.astro';
+import { WHATSAPP_PHONE } from '../consts';
 
 interface Paso {
   numero: string;
@@ -16,7 +17,7 @@ interface Paso {
 
 const mensajeWhatsApp =
   'Hola, Mega Tarimas. Me gustaría iniciar mi proceso de cotización. ¿Me pueden ayudar con precio y tiempo de entrega?';
-const enlaceWhatsApp = `https://wa.me/528183013487?text=${encodeURIComponent(mensajeWhatsApp)}`;
+const enlaceWhatsApp = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(mensajeWhatsApp)}`;
 
 const pasos: Paso[] = [
   {
