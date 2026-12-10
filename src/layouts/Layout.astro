@@ -97,5 +97,39 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         });
       })();
     </script>
+    <script is:inline>
+      // El widget de Conversia trae roto el flujo del chatbot (ver CHATBOT-CONVERSIA-BUG.md).
+      // Se oculta esa parte y se deja solo su botón de WhatsApp, reubicado del lado derecho
+      // (donde antes estaba el chatbot). El CSS del widget se carga de forma asíncrona y usa
+      // !important con la misma especificidad, así que una hoja de estilos propia no gana de
+      // forma confiable; se ajusta el estilo inline de los elementos en cuanto aparecen.
+      (function () {
+        function ajustarWidgetConversia() {
+          const chatbotToggler = document.querySelector('.chatbot-toggler');
+          const chatbotPanel = document.querySelector('.chatbot');
+          const whatsappToggler = document.querySelector('.whatsapp-toggler');
+          const whatsappPanel = document.querySelector('.whatsapp-form');
+
+          if (!chatbotToggler || !whatsappToggler) return false;
+
+          chatbotToggler.style.setProperty('display', 'none', 'important');
+          chatbotPanel?.style.setProperty('display', 'none', 'important');
+
+          whatsappToggler.style.setProperty('left', 'auto', 'important');
+          whatsappToggler.style.setProperty('right', '40px', 'important');
+          whatsappPanel?.style.setProperty('left', 'auto', 'important');
+          whatsappPanel?.style.setProperty('right', '40px', 'important');
+
+          return true;
+        }
+
+        if (ajustarWidgetConversia()) return;
+
+        const observer = new MutationObserver(() => {
+          if (ajustarWidgetConversia()) observer.disconnect();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+      })();
+    </script>
   </body>
 </html>
