@@ -1,5 +1,6 @@
 # build output
 dist/
+dist-web/
 # generated types
 .astro/
 
@@ -16,6 +17,9 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+
+# credenciales reales de la BD de leads (ver public/api/config.example.php)
+public/api/config.php
 
 # macOS-specific files
 .DS_Store

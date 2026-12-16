@@ -251,6 +251,7 @@ const recomendaciones = {
     position: relative;
     margin-top: var(--space-7);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     overflow: hidden;
     background: linear-gradient(165deg, rgba(255, 171, 0, 0.09), rgba(255, 171, 0, 0.02) 60%), var(--superficie-oscura);
     border: 1.5px solid rgba(255, 171, 0, 0.35);
@@ -261,6 +262,7 @@ const recomendaciones = {
   }
 
   .asesor-rapido__preguntas {
+    min-width: 0;
     padding: var(--space-5) var(--space-5) var(--space-4);
   }
 
@@ -455,6 +457,7 @@ const recomendaciones = {
   }
 
   .asesor-rapido__resultado {
+    min-width: 0;
     background: #000000;
     border-top: 1px solid var(--borde-sobre-oscuro);
   }
